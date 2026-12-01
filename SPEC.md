@@ -9,7 +9,7 @@ This is the durable agreement between the learner and agent. Keep it concise and
 - Stage: BRAND-001 kept; first branded storefront and live style guide merged into `main`.
 - Current feature: `SHOP-002` — direct simulated checkout and SQLite backend; local implementation under review. `BRAND-001` remains kept.
 - Status: Learner approved keeping and merging. [PR #2](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/2) verified merged in `origin/main`, commit `d07f5c5`, containing feature commit `cefb62a`. `npm.cmd run check` completed with exit code 0 outside the restricted environment: formatting, lint, 7 server tests, and 10 browser tests passed.
-- Next step: verify SHOP-002, review the new local learning-record excerpt, then review the feature before keeping/merging. No deployment is claimed.
+- Next step: review [draft PR #8](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/8) and decide whether to keep/merge, then verify Pages deployment. Learning summary reviewed; actual classmate observations and post-trial launch choice remain pending.
 
 ## Product boundary
 
@@ -99,13 +99,13 @@ SHOP-002 is the selected next cycle. Additional features are not selected.
 ## SHOP-002 — direct simulated checkout
 
 - Agreed scope: Approach A, product → editable bag → simulated checkout → confirmation, with a working SQLite backend. Approach A is approved; simplicity is the intended benefit, not measured optimality. No audience research or conversion improvement is claimed.
-- [Issue #6](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/6); branch `shop-002-simulated-checkout`; PR not opened.
+- [Issue #6](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/6); branch `shop-002-simulated-checkout`; [draft PR #8](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/8), open and mergeable when checked December 1.
 - [Two approaches, four user stories, features and observable checks](docs/checkout-plan.md). Preserve the existing audience, promise, layered frame, diver/DW logo, shared tokens and live guide, and optional styling section (reciprocity and liking as an AI mechanism hypothesis).
 - Files: [API and SQLite schema](shop-api.mjs), [server](server.mjs), [storefront](public/index.html), [browser behavior](public/shop.js), [API/database tests](tests/server.test.mjs), [checkout browser tests](tests/browser/checkout.spec.js).
 - Acceptance: saved editable bag, server-calculated sample totals, review with explicit simulation notice, one atomic order per reviewed revision, session-isolated durable confirmation, useful recoverable errors. No personal data collection or real payment.
 - Current validation (2026-11-17): final `npm.cmd run check` exited 0 outside the restricted environment: formatting/lint, 9 server tests and 13 Chromium cases passed (browser suite 6.6s). Includes real SQLite rollback after a forced write failure, restart persistence, duplicate-submit and lost-response recovery. Restricted run passed its cases but stalled in shutdown; that run was interrupted, then the unrestricted run completed. `git diff --check` passed.
 - AI render review: storefront, style guide and studio inspected at 1440px and 390px; images loaded, shared tokens matched, and no horizontal overflow was found. Checkout and confirmation inspected at both widths. Screenshots remain local under ignored `.preview/`; no human observations are inferred. One temporary screenshot script was removed after lint found its browser-context globals; final checks include no temporary script.
-- Human checkout observations, interpretation of a new check, new learning-record review, commit/PR and keep decision remain pending. Nothing is staged or published; the separate pre-existing nested checkout is untouched and excluded from this project's formatting/lint traversal.
+- Current handoff: learning summary approved December 1. Feature commit `1f8637d` and integration commit `97ce470` pushed over SSH; [draft PR #8](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/8) open. Latest post-integration `npm.cmd run check` exited 0: 9 server tests and 21 Chromium cases (14.1s), plus formatting/lint. Human observations, check interpretation, classmate trial, feedback triage and keep/merge remain pending. No Pages deployment of this revision is claimed. Nested checkouts, caches and database files are excluded from the PR.
 
 ## Review 3 - Build A/B (December 1, 2026)
 

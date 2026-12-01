@@ -2,7 +2,7 @@
 
 **Deep White — BRAND-001 kept:** the storefront and live style guide use the approved diver/DW logo, direction B's layered frame, and three occasion-based styling tips. Prepared checks passed, the learner reviewed the learning-record summary, and [BRAND-001 pull request #2](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/2) is merged into `main` (verified merge commit `d07f5c5`). See [SPEC.md](SPEC.md) and the reviewed [LEARNING.md](LEARNING.md). GitHub Pages has not been published; no live deployment is claimed.
 
-**Review 3 - Build A/B:** [Open the project-record section](public/build.html#build-ab) for both shopping-flow versions, repository/setup, checks, proposed launch choice and peer-review status. [Requirement checklist](docs/review-3-checklist.md). Local implementation is ready for final review; no deployment of this revision is claimed.
+**Review 3 - Build A/B:** [Open the project-record section](public/build.html#build-ab) for both versions, repository/setup, checks, proposed choice and peer-review status. [Requirement checklist](docs/review-3-checklist.md); [draft PR #8](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/8). Implementation is checked and ready for the learner's keep/merge decision; no deployment of this revision is claimed.
 
 **SHOP-002 — local implementation, review pending:** direct product → editable saved bag → simulated checkout → confirmation, backed by SQLite. See [the plan and acceptance checks](docs/checkout-plan.md) and [issue #6](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/6). No payment or shipment occurs. Keep/merge and deployment remain pending.
 
