@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Deep White Build A/B project record: two store versions, setup, purchase checks and peer-review status."
+    />
+    <title>Deep White — Build A/B record</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="build-record.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="Deep White storefront home"
+        ><img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="Deep White scuba diver over DW"
+          width="96"
+          height="60"
+        /><span class="brand-name">DEEP WHITE</span></a
+      >
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html?version=a&amp;storage=browser">Version A</a
+        ><a href="index.html?version=b&amp;storage=browser">Version B</a
+        ><a href="styleguide.html">Style guide</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap build-record">
+      <p class="eyebrow">Project record / Review 3 / December 1, 2026</p>
+      <h1>One tee.<br />Two ways to choose.</h1>
+      <p>Deep White — Understated style, above and below the surface.</p>
+      <p>
+        Build A/B extends the existing
+        <a
+          href="https://github.com/chaseac-cpu/is117-brand-studio-cc/blob/main/SPEC.md"
+          >project decisions</a
+        >. Assignment due December 3, 2026, at 11:59 p.m. Eastern. Classroom
+        simulation: no real orders, payment or shipment.
+      </p>
+      <section id="build-ab" aria-labelledby="build-title">
+        <h2 id="build-title">Build A/B</h2>
+        <p>
+          Both links use the same product, fictional $28 USD price, sizes,
+          shared identity, shopping code and browser data. A builds an editable
+          bag; B takes the selected size and quantity directly to review,
+          replacing the bag selection. Existing bags and history are shared
+          between A and B in this browser.
+        </p>
+        <div class="record-grid">
+          <article>
+            <h3>A / Direct shopping</h3>
+            <p>
+              Product and purchase controls first. Free styling guidance remains
+              optional below the shopping flow.
+            </p>
+            <a
+              class="button button-primary"
+              href="index.html?version=a&amp;storage=browser"
+              >Try Version A</a
+            >
+          </article>
+          <article>
+            <h3>B / Direct review</h3>
+            <p>
+              Select one size and quantity and go straight to the same checkout
+              review. This replaces the current bag selection; styling stays
+              optional.
+            </p>
+            <a
+              class="button button-primary"
+              href="index.html?version=b&amp;storage=browser"
+              >Try Version B</a
+            >
+          </article>
+        </div>
+        <p>
+          <strong>Publishing status:</strong> prepared in
+          <a href="https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/8"
+            >draft PR #8</a
+          >; live GitHub Pages deployment has not been verified. These relative
+          links become live versions when this project is published.
+        </p>
+      </section>
+      <section aria-labelledby="identity-title">
+        <h2 id="identity-title">Audience, promise and honest persuasion</h2>
+        <p>
+          Audience hypothesis: hobby divers seeking understated style, with
+          broader appeal for everyday plans and casual dinners. No customer
+          research is claimed.
+        </p>
+        <p>
+          Both keep the layered frame, black diver/DW logo, warm paper, deep
+          ink, sea-glass accents, Georgia italic display and confident, refined,
+          adventurous voice. The
+          <a href="styleguide.html">live style guide</a> shares their CSS and
+          assets.
+        </p>
+        <p>
+          <strong>Reciprocity:</strong> free styling ideas without signup or
+          purchase. <strong>Liking:</strong> familiar occasions and “Take what
+          suits you” language; the mechanism is an AI interpretation, not a
+          measured conversion result. No fake reviews or scarcity. Waterproofing
+          and collar recovery remain untested proposals; this tee is not
+          protective dive gear.
+        </p>
+      </section>
+      <section aria-labelledby="setup-title">
+        <h2 id="setup-title">Repository and setup</h2>
+        <p>
+          <a href="https://github.com/chaseac-cpu/is117-brand-studio-cc"
+            >GitHub repository</a
+          >
+          ·
+          <a href="https://github.com/chaseac-cpu/is117-brand-studio-cc#readme"
+            >README and setup</a
+          >
+          ·
+          <a
+            href="https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/6"
+            >Implementation issue #6</a
+          >
+        </p>
+        <p>
+          Use Node 22.16+ on the 22 line, or 24+. In the repository, run
+          <code>npm ci</code>, then <code>npm run dev</code> and open the
+          printed address. Use <code>npm run check</code> for verification.
+        </p>
+        <p>
+          The local default uses real SQLite in
+          <code>data/deep-white.sqlite</code>. The A/B links explicitly use
+          browser storage so they also work on GitHub Pages. Browser demo data
+          stays on this device; it is separate from SQLite data. Clearing site
+          data removes browser records. SQLite runs only with the Node server
+          and persistent disk.
+        </p>
+      </section>
+      <section id="checks" aria-labelledby="checks-title">
+        <h2 id="checks-title">Same-purchase checks</h2>
+        <p>
+          Repeat this input in A and B: plain white tee, size M, quantity 2,
+          fictional customer “Demo Diver.” Expected sample total: $56.00 USD;
+          sample shipping and tax are $0.00.
+        </p>
+        <ol>
+          <li>
+            Try Add to demo bag without a size: a helpful message appears and
+            the bag stays unchanged.
+          </li>
+          <li>
+            Choose M and try quantity 0, 1.5 or 11: reject the invalid entry
+            without changing the bag.
+          </li>
+          <li>
+            Set quantity 2: bag and checkout review show M, quantity 2 and
+            $56.00. Updating or removing items updates the total.
+          </li>
+          <li>
+            Place the simulated order with “Demo Diver.” Copy its reference and
+            total; no real personal information is requested.
+          </li>
+          <li>
+            Reload in the same browser. Find that exact reference and $56.00 in
+            Order history; open its details.
+          </li>
+          <li>
+            Repeat in the other version. Also try keyboard navigation and a
+            narrow/mobile viewport.
+          </li>
+        </ol>
+        <p id="verification-status">
+          <strong>Current build verification:</strong> December 1, 2026:
+          <code>npm.cmd run check</code> exited 0. Formatting/lint, 9 server
+          tests and 25 Chromium cases passed. Both versions passed the same
+          purchase in browser-storage and SQLite modes, including invalid
+          quantities, editing/removal, sample totals and history recovery after
+          reload.
+        </p>
+        <p>
+          Recorded automated demo orders (fictional customer Demo Diver, size M
+          × 2):
+        </p>
+        <ul id="automated-proof">
+          <li>Loading recorded check evidence…</li>
+        </ul>
+        <p>
+          <a href="build-checks.json">Machine-readable check record</a>. These
+          references came from isolated test browsers; they will not appear in
+          your own browser's history. Place your own simulated order to repeat
+          the check.
+        </p>
+        <p>
+          Automated checks are AI verification, not classmate observations or
+          proof of customer demand.
+          <a
+            href="https://github.com/chaseac-cpu/is117-brand-studio-cc/tree/main/tests"
+            >Test sources</a
+          >
+        </p>
+      </section>
+      <section id="peer-trial" aria-labelledby="peer-title">
+        <h2 id="peer-title">Uncoached classmate trial</h2>
+        <p>
+          <strong>Status:</strong> not yet performed or reported. No classmate
+          feedback is invented.
+        </p>
+        <p>
+          Ask a classmate: “Buy two size-M white tees in each version using the
+          fictional customer, then find each order in history after reloading.”
+          Give the task, not click-by-click instructions. Observe silently, then
+          ask where they hesitated. Alternate A-first/B-first for a later
+          participant if possible.
+        </p>
+        <ul>
+          <li>A: hesitation or problem — Not yet evidenced.</li>
+          <li>B: hesitation or problem — Not yet evidenced.</li>
+          <li>
+            Reference/total recovered after reload — Not yet evidenced by a
+            classmate.
+          </li>
+        </ul>
+        <p>
+          Record the actual observations and resulting decision in the existing
+          project record. No classmate name or contact details are needed.
+        </p>
+      </section>
+      <section id="launch-choice" aria-labelledby="choice-title">
+        <h2 id="choice-title">Launch choice and reason</h2>
+        <p>
+          <strong>Provisional choice: A.</strong> The current plan favors its
+          short product-first route. This is a design rationale, not a measured
+          usability advantage. Final launch choice and the learner's reason
+          after the classmate trial remain pending. Revisit the choice using
+          actual hesitation points rather than assuming A performed better.
+        </p>
+      </section>
+      <section id="feedback" aria-labelledby="feedback-title">
+        <h2 id="feedback-title">GitHub feedback and next review</h2>
+        <p>
+          Open issues #3, #4 and #5 were read on December 1. The actions below
+          are AI maintenance/proposals, not invented learner explanations or
+          reviewer approval.
+        </p>
+        <ul>
+          <li>
+            <a
+              href="https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/3"
+              >#3 / Missing competitor evidence:</a
+            >
+            proposed investigation; original retailer observations are
+            unavailable and have not been recreated as historical evidence.
+          </li>
+          <li>
+            <a
+              href="https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/4"
+              >#4 / Conflicting current summaries:</a
+            >
+            corrected the current hero/merge summary and before/after-dive
+            wording while preserving the earlier stage notes.
+          </li>
+          <li>
+            <a
+              href="https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/5"
+              >#5 / Sizing decision:</a
+            >
+            added an honest warning that no verified size chart exists. A
+            measurement guide and the requested peer fit check remain
+            unchosen/unperformed; no measurements were invented.
+          </li>
+        </ul>
+        <p>
+          The learner still needs to decide fix, investigate, save for later or
+          decline for each issue and explain why. Link the issue in the
+          resulting commit/PR, ask the reviewer to retry, then wait for their
+          response before closing it. Issues remain open.
+        </p>
+        <p>
+          If waiting on a reviewer, record the real request and contact
+          Professor Williams. No review request or instructor contact is claimed
+          here. Class participation and explanations remain the learner’s work;
+          no rubric scores are assigned.
+        </p>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <p>Deep White / Classroom concept</p>
+      <a href="index.html">Return to the store</a>
+    </footer>
+  </body>
+</html>

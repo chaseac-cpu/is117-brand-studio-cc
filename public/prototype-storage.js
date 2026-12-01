@@ -1,4 +1,4 @@
-export const demoOrderStorage = (() => {
+﻿export const demoOrderStorage = (() => {
   const prefix = "deep-white:demo-order:v1:";
 
   return {

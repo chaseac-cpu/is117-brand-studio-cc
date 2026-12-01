@@ -2,3 +2,8 @@ node_modules
 playwright-report
 test-results
 package-lock.json
+# Separate untracked checkout; not part of this project's source.
+is117-brand-studio-cc/
+data/
+campus-marketplace/
+.preview/

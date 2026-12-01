@@ -10,7 +10,7 @@
     <title>Deep White — Understated style</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="shop.js"></script>
+    <script src="shop.js" type="module"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -47,15 +47,16 @@
     </header>
 
     <main id="main">
-      <nav class="wrap prototype-nav" aria-label="Checkout prototype versions">
-        <a id="version-a" href="index.html" aria-current="page"
-          >Version A · Bag review</a
-        >
-        <a id="version-b" href="index.html?version=b"
-          >Version B · Direct review</a
-        >
-        <a href="#order-history">Demo order history</a>
-      </nav>
+      <aside class="build-switch wrap" aria-label="Store version">
+        <p id="version-description">Version A / Direct shopping</p>
+        <nav aria-label="Compare versions">
+          <a id="version-a" href="index.html?version=a">Version A</a>
+          <a id="version-b" href="index.html?version=b">Version B</a>
+          <a href="build.html#build-ab">Build A/B record</a>
+          <a href="#order-history">Order history</a>
+        </nav>
+        <p id="storage-mode" class="field-help"></p>
+      </aside>
       <section class="product-section wrap" aria-labelledby="product-title">
         <div class="product-visual">
           <div class="visual-label">
@@ -90,17 +91,15 @@
             From everyday plans to casual dinners, make it your own.
           </p>
           <div class="price-row">
-            <p class="price">
-              <strong id="unit-price">$28</strong> <span>USD</span>
-            </p>
+            <p class="price">$28 <span>USD</span></p>
             <span class="micro-label">Fictional demo price</span>
           </div>
           <form id="product-form" class="product-form" novalidate>
             <fieldset aria-describedby="size-help size-error">
               <legend>Choose a size</legend>
               <p id="size-help" class="field-help">
-                Demo sizes run from S to XL. Start with the size you usually
-                wear in a tee.
+                Demo sizes: S, M, L, and XL. No verified size chart is
+                available; this prototype cannot recommend your actual size.
               </p>
               <div class="size-options">
                 <label class="size-option"
@@ -131,33 +130,35 @@
             <details class="fit-guide">
               <summary>Fit guide</summary>
               <p>
-                For a closer or roomier look, compare the cut of a tee you
-                already own. Actual garment measurements and fit are still to be
-                verified for this concept.
+                Compare the cut of a tee you already own when considering a
+                closer or roomier look. Actual garment measurements and fit are
+                unverified. Without a verified size chart, this prototype cannot
+                recommend your actual size.
               </p>
             </details>
-            <label for="quantity">Quantity</label>
-            <input
-              id="quantity"
-              name="quantity"
-              type="number"
-              min="1"
-              max="10"
-              step="1"
-              value="1"
-              required
-              aria-describedby="quantity-error"
-            />
+            <label class="quantity-field"
+              >Quantity (1–10 per size)
+              <input
+                id="product-quantity"
+                name="quantity"
+                type="number"
+                min="1"
+                max="10"
+                step="1"
+                value="1"
+                aria-describedby="quantity-error"
+              />
+            </label>
             <p id="quantity-error" class="field-error" role="alert" hidden>
-              Enter a whole quantity from 1 through 10.
+              Enter a whole quantity from 1 to 10.
             </p>
             <button class="button button-primary add-button" type="submit">
               Add to demo bag <span aria-hidden="true">↗</span>
             </button>
           </form>
           <p class="demo-disclaimer">
-            A classroom interaction, using fictional product data. No order,
-            payment, or personal information is collected.
+            A classroom simulation using fictional product data. No payment,
+            shipment, or personal information is collected.
           </p>
           <dl class="product-facts">
             <div>
@@ -179,76 +180,147 @@
         </div>
       </section>
 
-      <section
-        id="demo-bag"
-        class="bag-section wrap"
-        aria-labelledby="bag-title"
+      <dialog
+        id="shop-dialog"
+        class="shop-dialog"
+        aria-label="Demo bag and simulated checkout"
       >
-        <div>
-          <p class="eyebrow">A small working interaction</p>
-          <h2 id="bag-title">Your demo bag.</h2>
-        </div>
-        <div class="bag-details">
-          <p
-            id="bag-status"
-            class="bag-message"
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            Your demo bag is empty. Choose a size to try it.
-          </p>
-          <ul id="bag-items" class="bag-items"></ul>
-          <button id="clear-bag" class="text-button" type="button" disabled>
-            Empty demo bag
-          </button>
-          <button
-            id="review-order"
-            class="button button-primary"
-            type="button"
-            disabled
-          >
-            Review demo order
-          </button>
-          <section id="order-review" aria-labelledby="review-title" hidden>
-            <h3 id="review-title" tabindex="-1">Review your demo order</h3>
-            <ul id="review-items" class="bag-items"></ul>
-            <p id="review-total"></p>
-            <p>
-              Sample order details are provided. No payment, email, or shipping.
+        <button id="close-shop" class="text-button dialog-close" type="button">
+          Close popup
+        </button>
+        <section
+          id="demo-bag"
+          class="bag-section wrap"
+          aria-labelledby="bag-title"
+        >
+          <div>
+            <p class="eyebrow">A small working interaction</p>
+            <h2 id="bag-title">Your demo bag.</h2>
+          </div>
+          <div class="bag-details">
+            <p
+              id="bag-status"
+              class="bag-message"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              Your demo bag is empty. Choose a size to try it.
             </p>
+            <ul id="bag-items" class="bag-items"></ul>
+            <p id="bag-total" class="price">Sample total: $0.00 USD</p>
             <button
-              id="finish-order"
+              id="review-checkout"
+              class="button button-primary"
+              type="button"
+              disabled
+            >
+              Review simulated checkout
+            </button>
+            <button id="clear-bag" class="text-button" type="button" disabled>
+              Empty demo bag
+            </button>
+            <p class="field-help">
+              Your bag is saved for this browser. All prices and totals are
+              fictional USD amounts. No payment or shipment occurs.
+            </p>
+          </div>
+        </section>
+
+        <section
+          id="checkout"
+          class="bag-section wrap"
+          aria-labelledby="checkout-title"
+          hidden
+        >
+          <div>
+            <p class="eyebrow">Review / Simulation only</p>
+            <h2 id="checkout-title" tabindex="-1">A clear next step.</h2>
+          </div>
+          <div class="bag-details">
+            <p>
+              No payment, shipment, or real purchase results. No card, email, or
+              address is needed.
+            </p>
+            <ul id="checkout-items" class="bag-items"></ul>
+            <p id="checkout-total" class="price"></p>
+            <label class="quantity-field"
+              >Fictional customer (demo only)
+              <select id="demo-customer">
+                <option>Demo Diver</option>
+                <option>Demo Explorer</option>
+              </select>
+            </label>
+            <p class="field-help">
+              Use this fake identity; do not enter real personal information.
+              Delivery: classroom pickup (simulation only).
+            </p>
+            <p class="field-help">
+              Sample shipping: $0.00. Sample tax: $0.00. These are fictional
+              totals, not a shipping or tax offer.
+            </p>
+            <p id="checkout-status" role="status" aria-live="polite"></p>
+            <button
+              id="place-order"
               class="button button-primary"
               type="button"
             >
-              Finish simulated checkout
+              Place simulated order
             </button>
-          </section>
-          <p class="field-help">
-            The bag resets on reload. Completed demo orders stay in this
-            browser.
-          </p>
-        </div>
-      </section>
-
+            <button id="back-to-bag" class="text-button" type="button">
+              Back to bag
+            </button>
+          </div>
+        </section>
+        <section
+          id="confirmation"
+          class="bag-section wrap"
+          aria-labelledby="confirmation-title"
+          hidden
+        >
+          <div>
+            <p class="eyebrow">Saved / Simulation only</p>
+            <h2 id="confirmation-title" tabindex="-1">Your simulated order.</h2>
+          </div>
+          <div class="bag-details">
+            <p>
+              Saved for this browser. No money was charged and nothing will be
+              shipped.
+            </p>
+            <p id="order-reference" class="order-reference"></p>
+            <p id="order-customer"></p>
+            <ul id="order-items" class="bag-items"></ul>
+            <p id="order-total" class="price"></p>
+            <button id="copy-order" class="text-button" type="button">
+              Copy reference and total
+            </button>
+            <p id="copy-status" role="status" aria-live="polite"></p>
+            <a href="#order-history">Find this in order history</a>
+            <a class="text-button" href="#product-form">Continue exploring</a>
+          </div>
+        </section>
+      </dialog>
       <section
         id="order-history"
         class="bag-section wrap"
         aria-labelledby="history-title"
       >
         <div>
-          <h2 id="history-title">Demo order history</h2>
+          <p class="eyebrow">Your browser / Demo orders</p>
+          <h2 id="history-title">Order history.</h2>
         </div>
-        <details id="history-panel" class="bag-details">
-          <summary>Open demo order history</summary>
-          <p class="field-help">
-            Both versions share completed demo orders in this browser. Clearing
-            site data removes them.
+        <div class="bag-details">
+          <p>
+            References and totals remain available after reloading in this
+            browser. Clearing cookies or site data can remove access. No real
+            orders or payments.
           </p>
-          <p id="history-status">No saved demo orders yet.</p>
+          <button id="refresh-history" class="text-button" type="button">
+            Refresh order history
+          </button>
+          <p id="history-status" role="status" aria-live="polite"></p>
           <ul id="history-items" class="bag-items"></ul>
-        </details>
+        </div>
       </section>
 
       <section
@@ -307,7 +379,7 @@
           <dd>There are no real purchases to return in this prototype.</dd>
           <dt>Contact</dt>
           <dd>
-            For feedback on the prototype, use the
+            For prototype feedback, use the
             <a
               href="https://github.com/chaseac-cpu/is117-brand-studio-cc/issues"
               >project issue tracker</a
