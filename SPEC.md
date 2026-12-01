@@ -6,10 +6,10 @@ This is the durable agreement between the learner and agent. Keep it concise and
 
 ## Current stage
 
-- Stage: BRAND-001 kept; first branded storefront and live style guide merged into `main`.
-- Current feature: `SHOP-002` — direct simulated checkout and SQLite backend; local implementation under review. `BRAND-001` remains kept.
+- Stage: BRAND-001 kept; SHOP-002 implementation merged and deployed. Human classmate trial and post-trial decision remain pending.
+- Current feature: SHOP-002 - A/B storefront, modal bag/checkout, local SQLite and Pages browser storage; merged in PR #8.
 - Status: Learner approved keeping and merging. [PR #2](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/2) verified merged in `origin/main`, commit `d07f5c5`, containing feature commit `cefb62a`. `npm.cmd run check` completed with exit code 0 outside the restricted environment: formatting, lint, 7 server tests, and 10 browser tests passed.
-- Next step: review [draft PR #8](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/8) and decide whether to keep/merge, then verify Pages deployment. Learning summary reviewed; actual classmate observations and post-trial launch choice remain pending.
+- Next step: use the live [Build A/B record](https://chaseac-cpu.github.io/is117-brand-studio-cc/build.html#build-ab) for an uncoached classmate trial; record actual hesitation and the learner's post-trial launch choice/reason. Review feedback decisions and request reviewer retry when authorized.
 
 ## Product boundary
 
@@ -99,13 +99,13 @@ SHOP-002 is the selected next cycle. Additional features are not selected.
 ## SHOP-002 — direct simulated checkout
 
 - Agreed scope: Approach A, product → editable bag → simulated checkout → confirmation, with a working SQLite backend. Approach A is approved; simplicity is the intended benefit, not measured optimality. No audience research or conversion improvement is claimed.
-- [Issue #6](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/6); branch `shop-002-simulated-checkout`; [draft PR #8](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/8), open and mergeable when checked December 1.
+- [Issue #6](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/6); branch `shop-002-simulated-checkout`; [merged PR #8](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/8), merged December 1 at 4605a558e90401b5daf40e1cffc36b463abb5736.
 - [Two approaches, four user stories, features and observable checks](docs/checkout-plan.md). Preserve the existing audience, promise, layered frame, diver/DW logo, shared tokens and live guide, and optional styling section (reciprocity and liking as an AI mechanism hypothesis).
 - Files: [API and SQLite schema](shop-api.mjs), [server](server.mjs), [storefront](public/index.html), [browser behavior](public/shop.js), [API/database tests](tests/server.test.mjs), [checkout browser tests](tests/browser/checkout.spec.js).
 - Acceptance: saved editable bag, server-calculated sample totals, review with explicit simulation notice, one atomic order per reviewed revision, session-isolated durable confirmation, useful recoverable errors. No personal data collection or real payment.
 - Current validation (2026-11-17): final `npm.cmd run check` exited 0 outside the restricted environment: formatting/lint, 9 server tests and 13 Chromium cases passed (browser suite 6.6s). Includes real SQLite rollback after a forced write failure, restart persistence, duplicate-submit and lost-response recovery. Restricted run passed its cases but stalled in shutdown; that run was interrupted, then the unrestricted run completed. `git diff --check` passed.
 - AI render review: storefront, style guide and studio inspected at 1440px and 390px; images loaded, shared tokens matched, and no horizontal overflow was found. Checkout and confirmation inspected at both widths. Screenshots remain local under ignored `.preview/`; no human observations are inferred. One temporary screenshot script was removed after lint found its browser-context globals; final checks include no temporary script.
-- Current handoff: learning summary approved December 1. Feature commit `1f8637d` and integration commit `97ce470` pushed over SSH; [draft PR #8](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/8) open. Latest post-integration `npm.cmd run check` exited 0: 9 server tests and 21 Chromium cases (14.1s), plus formatting/lint. Human observations, check interpretation, classmate trial, feedback triage and keep/merge remain pending. No Pages deployment of this revision is claimed. Nested checkouts, caches and database files are excluded from the PR.
+- Current handoff: learner approved the learning summary and explicitly requested merge/deploy. PR #8 merged at 4605a55; [Pages workflow](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/46670841997) succeeded. Latest local checks: formatting/lint, 9 server tests and 25 Chromium cases passed. AI live Chromium checks verified the popup, unchanged page scroll, M x 2 = $56 and reference/history recovery after reload in both versions. [Live project record](https://chaseac-cpu.github.io/is117-brand-studio-cc/build.html#build-ab). Human classmate observations, check interpretation, final post-trial launch reason and feedback triage remain pending.
 
 ## Review 3 - Build A/B (December 1, 2026)
 
@@ -115,7 +115,7 @@ SHOP-002 is the selected next cycle. Additional features are not selected.
 - Verification: December 1 npm.cmd run check exited 0, with formatting/lint, 9 server tests and 21 Chromium cases passing (13.6s). Four same-purchase tests cover both versions in both storage modes: M x 2, Demo Diver, $56.00; invalid input and reload/history recovery verified. Final rendered review completed at 1440px and 390px for both versions, the record, guide, studio, checkout, confirmation and reloaded history. Images loaded and no horizontal overflow was found.
 - Read open feedback #3, #4 and #5. Corrected current documentation for #4 and added the truthful size limitation relevant to #5. Historical research evidence for #3 is unavailable; no source observations or product measurements were invented. Learner triage/reasons and reviewer retry remain pending; issues are not closed.
 - Classmate trial, observed hesitation, final post-trial launch choice/reason and learner check explanation: Not yet evidenced. Provisional default remains A; no A/B performance advantage is claimed.
-- Pages configuration was read from GitHub and uses GitHub Actions at https://chaseac-cpu.github.io/is117-brand-studio-cc/. No deployment of this build is verified yet. Keep/merge decision remains pending.
+- Deployment: GitHub Actions Pages at https://chaseac-cpu.github.io/is117-brand-studio-cc/; verified successful workflow https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/46670841997. Local SQLite remains separate from the static Pages browser-storage demo.
 
 - Integration note: fetched newer merged PR #7 (main 48985d7) before push. Retained its direct-review B behavior, fit/help content and legacy browser receipts; extended them with editable persistent bags, copyable confirmations, shared-data modules and SQLite. [Earlier build record](docs/earlier-build-record.md) preserves its actual provenance; its earlier checks are not relabeled as new results.
 
@@ -133,4 +133,4 @@ Validation: `npm.cmd run check` exited 0 with formatting/lint, 9 server tests an
 cover both versions at 1440px and 390px, unchanged background scroll, modal state,
 keyboard wrapping, Escape/close, returned focus and axe assertions. AI inspected
 all four popup screenshots. No new human browser observation or merge approval
-is inferred. This revision updates the existing PR #8; publication remains pending.
+is inferred. This revision is included in merged PR #8 and the verified Pages deployment.

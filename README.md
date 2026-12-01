@@ -1,10 +1,10 @@
 # IS117 Brand Studio
 
-**Deep White — BRAND-001 kept:** the storefront and live style guide use the approved diver/DW logo, direction B's layered frame, and three occasion-based styling tips. Prepared checks passed, the learner reviewed the learning-record summary, and [BRAND-001 pull request #2](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/2) is merged into `main` (verified merge commit `d07f5c5`). See [SPEC.md](SPEC.md) and the reviewed [LEARNING.md](LEARNING.md). GitHub Pages has not been published; no live deployment is claimed.
+**Deep White — BRAND-001 kept:** the storefront and live style guide use the approved diver/DW logo, direction B's layered frame, and three occasion-based styling tips. Prepared checks passed, the learner reviewed the learning-record summary, and [BRAND-001 pull request #2](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/2) is merged into `main` (verified merge commit `d07f5c5`). See [SPEC.md](SPEC.md) and the reviewed [LEARNING.md](LEARNING.md). The [current storefront](https://chaseac-cpu.github.io/is117-brand-studio-cc/) and [Build A/B record](https://chaseac-cpu.github.io/is117-brand-studio-cc/build.html#build-ab) are published; see the verified deployment below.
 
-**Review 3 - Build A/B:** [Open the project-record section](public/build.html#build-ab) for both versions, repository/setup, checks, proposed choice and peer-review status. [Requirement checklist](docs/review-3-checklist.md); [draft PR #8](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/8). Implementation is checked and ready for the learner's keep/merge decision; no deployment of this revision is claimed.
+**Review 3 - Build A/B, merged and deployed:** [Open the live project record](https://chaseac-cpu.github.io/is117-brand-studio-cc/build.html#build-ab). [Version A](https://chaseac-cpu.github.io/is117-brand-studio-cc/index.html?version=a&storage=browser) and [Version B](https://chaseac-cpu.github.io/is117-brand-studio-cc/index.html?version=b&storage=browser) include the popup and reloadable demo history. [PR #8](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/8) merged at 4605a55; [Pages workflow](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/46670841997) succeeded December 1, 2026. Live Chromium checks passed in both versions. The classmate trial, final post-trial launch reason and reviewer follow-up remain pending.
 
-**SHOP-002 — local implementation, review pending:** direct product → editable saved bag → simulated checkout → confirmation, backed by SQLite. See [the plan and acceptance checks](docs/checkout-plan.md) and [issue #6](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/6). No payment or shipment occurs. Keep/merge and deployment remain pending.
+**SHOP-002 - implementation kept:** working local SQLite backend plus an explicit browser-storage demo on Pages. Both versions preserve the Deep White identity and styling tips. [Plan](docs/checkout-plan.md), [requirements](docs/review-3-checklist.md), [issue #6](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/6). No payment or shipment occurs.
 
 **The same white T-shirt can carry very different meanings.** Develop a brand for it with an AI collaborator, then make those decisions visible in a professional website and a live style guide.
 
@@ -72,7 +72,7 @@ You work at your own pace. There is no required class demonstration, quiz, separ
 
 | File                                   | Purpose                                                                                                    |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `public/index.html`                    | Working storefront; the first branding feature is still pending                                            |
+| `public/index.html`                    | Branded A/B storefront, popup checkout and saved demo-order history                                        |
 | `public/styleguide.html`               | Live identity board using the storefront's shared styles and assets                                        |
 | `public/studio.html`                   | Short studio overview, also [available online](https://kaw393939.github.io/is117-brand-studio/studio.html) |
 | [SPEC.md](SPEC.md)                     | The concise record of your chosen decisions and evidence                                                   |
