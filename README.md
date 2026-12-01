@@ -1,5 +1,10 @@
 # IS117 Brand Studio
 
+**Try both live versions:**
+
+- [Version A — light editorial layout](https://chaseac-cpu.github.io/is117-brand-studio-cc/index.html?version=a&storage=browser)
+- [Version B — dark product showcase](https://chaseac-cpu.github.io/is117-brand-studio-cc/index.html?version=b&storage=browser)
+
 **Deep White — BRAND-001 kept:** the storefront and live style guide use the approved diver/DW logo, direction B's layered frame, and three occasion-based styling tips. Prepared checks passed, the learner reviewed the learning-record summary, and [BRAND-001 pull request #2](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/2) is merged into `main` (verified merge commit `d07f5c5`). See [SPEC.md](SPEC.md) and the reviewed [LEARNING.md](LEARNING.md). The [current storefront](https://chaseac-cpu.github.io/is117-brand-studio-cc/) and [Build A/B record](https://chaseac-cpu.github.io/is117-brand-studio-cc/build.html#build-ab) are published; see the verified deployment below.
 
 **Review 3 - Build A/B, merged and deployed:** [Open the live project record](https://chaseac-cpu.github.io/is117-brand-studio-cc/build.html#build-ab). [Version A](https://chaseac-cpu.github.io/is117-brand-studio-cc/index.html?version=a&storage=browser) and [Version B](https://chaseac-cpu.github.io/is117-brand-studio-cc/index.html?version=b&storage=browser) include the popup and reloadable demo history. [PR #8](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/8) merged at 4605a55; [Pages workflow](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/46670841997) succeeded December 1, 2026. Live Chromium checks passed in both versions. The classmate trial, final post-trial launch reason and reviewer follow-up remain pending.
