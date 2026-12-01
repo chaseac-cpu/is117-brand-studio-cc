@@ -18,6 +18,71 @@ import { sizes } from "./product-data.js";
     location.hostname.endsWith(".github.io");
   const pendingKey = "dw_pending_" + (browserMode ? "browser" : "sqlite");
   let currentOrder;
+  const dialog = $("shop-dialog");
+  let dialogOpener;
+  let pagePosition;
+  const openDialog = (opener = document.activeElement) => {
+    if (dialog.open) return;
+    dialogOpener = opener;
+    pagePosition = { left: window.scrollX, top: window.scrollY };
+    dialog.showModal();
+    document.documentElement.classList.add("shop-modal-open");
+  };
+  $("close-shop").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const controls = [
+      ...dialog.querySelectorAll(
+        'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), summary, [tabindex]:not([tabindex="-1"])',
+      ),
+    ].filter((element) => element.getClientRects().length > 0);
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  });
+  dialog.addEventListener("close", () => {
+    document.documentElement.classList.remove("shop-modal-open");
+    if (dialogOpener?.isConnected) dialogOpener.focus({ preventScroll: true });
+    if (pagePosition) window.scrollTo({ ...pagePosition, behavior: "instant" });
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (
+      event.clientX < box.left ||
+      event.clientX > box.right ||
+      event.clientY < box.top ||
+      event.clientY > box.bottom
+    )
+      dialog.close();
+  });
+  document.querySelector(".bag-link").addEventListener("click", (event) => {
+    event.preventDefault();
+    $("demo-bag").hidden = false;
+    $("checkout").hidden = true;
+    $("confirmation").hidden = true;
+    openDialog(event.currentTarget);
+    dialog.scrollTop = 0;
+  });
+  dialog
+    .querySelector('a[href="#product-form"]')
+    .addEventListener("click", (event) => {
+      event.preventDefault();
+      dialog.close();
+    });
+  dialog
+    .querySelector('a[href="#order-history"]')
+    .addEventListener("click", (event) => {
+      event.preventDefault();
+      dialog.close();
+      $("order-history").scrollIntoView();
+    });
   document.documentElement.dataset.version = version;
   $("version-description").textContent =
     version === "A"
@@ -151,14 +216,18 @@ import { sizes } from "./product-data.js";
   };
   const mutate = async (route, method, body, message, review = false) => {
     if (busy) return;
+    const opener = document.activeElement;
     setBusy(true);
     try {
       bag = await api(route, method, body);
       remember(null);
       reviewRevision = null;
       $("checkout").hidden = true;
+      $("demo-bag").hidden = false;
+      $("confirmation").hidden = true;
       render();
       $("bag-status").textContent = message;
+      openDialog(opener);
       if (review) openReview();
     } catch (error) {
       $("bag-status").textContent =
@@ -222,6 +291,7 @@ import { sizes } from "./product-data.js";
     ),
   );
   const openReview = () => {
+    openDialog();
     reviewRevision = pending() ?? bag.revision;
     list($("checkout-items"), bag.items);
     $("checkout-total").textContent =
@@ -230,17 +300,23 @@ import { sizes } from "./product-data.js";
       ? "An earlier submission needs confirmation. Retry safely to retrieve its result."
       : "Review your sizes and quantities before submitting.";
     $("checkout").hidden = false;
+    $("demo-bag").hidden = true;
     $("confirmation").hidden = true;
-    $("checkout-title").focus();
+    $("checkout-title").focus({ preventScroll: true });
+    dialog.scrollTop = 0;
   };
   $("review-checkout").addEventListener("click", openReview);
   $("back-to-bag").addEventListener("click", () => {
     $("checkout").hidden = true;
+    $("demo-bag").hidden = false;
+    dialog.scrollTop = 0;
     $("review-checkout").focus();
   });
   const showOrder = (order) => {
+    openDialog();
     currentOrder = order;
     $("checkout").hidden = true;
+    $("demo-bag").hidden = true;
     $("confirmation").hidden = false;
     $("order-reference").textContent = "Simulation reference: " + order.id;
     $("order-customer").textContent =
@@ -255,7 +331,8 @@ import { sizes } from "./product-data.js";
     const url = new URL(location.href);
     url.searchParams.set("order", order.id);
     history.replaceState(null, "", url);
-    $("confirmation-title").focus();
+    $("confirmation-title").focus({ preventScroll: true });
+    dialog.scrollTop = 0;
   };
   const refreshHistory = async () => {
     try {
@@ -349,6 +426,8 @@ import { sizes } from "./product-data.js";
         : "Your demo bag is empty. Choose a size to try it.";
       const orderId = new URLSearchParams(location.search).get("order");
       if (pending()) {
+        openDialog();
+        $("demo-bag").hidden = true;
         reviewRevision = pending();
         $("checkout").hidden = false;
         $("checkout-status").textContent =

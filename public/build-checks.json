@@ -3,13 +3,13 @@
   "command": "npm.cmd run check",
   "exitCode": 0,
   "serverTests": 9,
-  "browserTests": 21,
-  "browserDurationSeconds": 13.6,
+  "browserTests": 25,
+  "browserDurationSeconds": 12.5,
   "proofs": [
     {
       "storage": "sqlite",
       "version": "A",
-      "reference": "3668e11b-af63-47db-bfc6-1fd069ef854d",
+      "reference": "75903c6f-ec97-4b8b-8ac8-21fa3c58c351",
       "total": "Sample total: $56.00 USD",
       "fakeCustomer": "Demo Diver",
       "size": "M",
@@ -20,7 +20,7 @@
     {
       "storage": "sqlite",
       "version": "B",
-      "reference": "074bb488-de82-4cff-8e98-d8418e14840b",
+      "reference": "c73cabae-4aaf-4964-ba96-a6d173e424ca",
       "total": "Sample total: $56.00 USD",
       "fakeCustomer": "Demo Diver",
       "size": "M",
@@ -31,7 +31,7 @@
     {
       "storage": "browser",
       "version": "A",
-      "reference": "770b5969-1d1e-42bf-8ad9-0c0c14b881eb",
+      "reference": "014e6453-6d5b-44c0-a6a0-216f15bc0375",
       "total": "Sample total: $56.00 USD",
       "fakeCustomer": "Demo Diver",
       "size": "M",
@@ -42,7 +42,7 @@
     {
       "storage": "browser",
       "version": "B",
-      "reference": "e5c85fcf-8f97-43b9-b16e-1bbf055a1764",
+      "reference": "a737e04c-83d2-4a6d-9229-299ca26cbb15",
       "total": "Sample total: $56.00 USD",
       "fakeCustomer": "Demo Diver",
       "size": "M",
@@ -50,5 +50,6 @@
       "recoveredFromHistoryAfterReload": true,
       "source": "AI-run Chromium check; not a learner or classmate observation"
     }
-  ]
+  ],
+  "popupChecks": "A/B at 1440px and 390px: native modal, stable page scroll, trapped keyboard focus, Escape/close and focus restoration"
 }

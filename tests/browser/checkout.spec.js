@@ -13,6 +13,7 @@ test("saved bag, quantity editing, review and durable simulated confirmation", a
   await expect(page.locator("#bag-count")).toHaveText("1");
   await page.reload();
   await expect(page.locator("#bag-count")).toHaveText("1");
+  await page.getByRole("link", { name: "View demo bag", exact: true }).click();
   await page.getByLabel("Quantity for size M").selectOption("2");
   await page
     .getByRole("button", { name: "Update size M", exact: true })

@@ -118,3 +118,19 @@ SHOP-002 is the selected next cycle. Additional features are not selected.
 - Pages configuration was read from GitHub and uses GitHub Actions at https://chaseac-cpu.github.io/is117-brand-studio-cc/. No deployment of this build is verified yet. Keep/merge decision remains pending.
 
 - Integration note: fetched newer merged PR #7 (main 48985d7) before push. Retained its direct-review B behavior, fit/help content and legacy browser receipts; extended them with editable persistent bags, copyable confirmations, shared-data modules and SQLite. [Earlier build record](docs/earlier-build-record.md) preserves its actual provenance; its earlier checks are not relabeled as new results.
+
+### Popup revision (December 1, 2026)
+
+The circled bag/review area in the learner-supplied marked storefront PDF now opens
+in a native modal dialog rather than moving the product page. A opens the saved
+bag; B opens checkout review. Bag, review and confirmation are separate popup
+steps. The header bag link reopens the bag. Closing, Escape and backdrop dismissal
+restore the opener and page position; keyboard focus stays inside the popup.
+Explicit order-history navigation still leads to the history section.
+
+Validation: `npm.cmd run check` exited 0 with formatting/lint, 9 server tests and
+25 Chromium cases (12.5s). Four new [popup checks](tests/browser/popup.spec.js)
+cover both versions at 1440px and 390px, unchanged background scroll, modal state,
+keyboard wrapping, Escape/close, returned focus and axe assertions. AI inspected
+all four popup screenshots. No new human browser observation or merge approval
+is inferred. This revision updates the existing PR #8; publication remains pending.

@@ -53,6 +53,10 @@ for (const storage of ["sqlite", "browser"]) {
       await expect(page.locator("#bag-total")).toHaveText(
         "Sample total: $56.00 USD",
       );
+      if (version === "b")
+        await page
+          .getByRole("button", { name: "Back to bag", exact: true })
+          .click();
       await page.getByLabel("Quantity for size M").selectOption("3");
       await page
         .getByRole("button", { name: "Update size M", exact: true })
@@ -65,15 +69,19 @@ for (const storage of ["sqlite", "browser"]) {
         .click();
       await expect(page.locator("#bag-count")).toHaveText("0");
       await page
+        .getByRole("button", { name: "Close popup", exact: true })
+        .click();
+      await page
         .getByRole("button", {
           name: version === "b" ? "Review demo order" : "Add to demo bag",
           exact: true,
         })
         .click();
       await expect(page.locator("#bag-count")).toHaveText("2");
-      await page
-        .getByRole("button", { name: "Review simulated checkout" })
-        .click();
+      if (version === "a")
+        await page
+          .getByRole("button", { name: "Review simulated checkout" })
+          .click();
       await page
         .getByLabel("Fictional customer (demo only)")
         .selectOption("Demo Diver");

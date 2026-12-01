@@ -1026,6 +1026,47 @@ legend {
   overflow-wrap: anywhere;
 }
 
+.shop-modal-open {
+  overflow: hidden;
+}
+
+.shop-dialog {
+  width: min(760px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overscroll-behavior: contain;
+  overflow-y: auto;
+}
+
+.shop-dialog::backdrop {
+  background: rgb(18 46 53 / 60%);
+}
+
+.shop-dialog .bag-section {
+  display: block;
+  width: 100%;
+  padding-block: 1.5rem;
+  margin: 0;
+}
+
+.shop-dialog h2 {
+  margin-bottom: 1rem;
+}
+
+.dialog-close {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-left: auto;
+  padding: 0.5rem;
+  background: var(--color-paper);
+}
+
 .build-switch {
   padding-block: 1.5rem;
   border-bottom: 1px solid var(--color-line);

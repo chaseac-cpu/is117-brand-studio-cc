@@ -180,114 +180,126 @@
         </div>
       </section>
 
-      <section
-        id="demo-bag"
-        class="bag-section wrap"
-        aria-labelledby="bag-title"
+      <dialog
+        id="shop-dialog"
+        class="shop-dialog"
+        aria-label="Demo bag and simulated checkout"
       >
-        <div>
-          <p class="eyebrow">A small working interaction</p>
-          <h2 id="bag-title">Your demo bag.</h2>
-        </div>
-        <div class="bag-details">
-          <p
-            id="bag-status"
-            class="bag-message"
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            Your demo bag is empty. Choose a size to try it.
-          </p>
-          <ul id="bag-items" class="bag-items"></ul>
-          <p id="bag-total" class="price">Sample total: $0.00 USD</p>
-          <button
-            id="review-checkout"
-            class="button button-primary"
-            type="button"
-            disabled
-          >
-            Review simulated checkout
-          </button>
-          <button id="clear-bag" class="text-button" type="button" disabled>
-            Empty demo bag
-          </button>
-          <p class="field-help">
-            Your bag is saved for this browser. All prices and totals are
-            fictional USD amounts. No payment or shipment occurs.
-          </p>
-        </div>
-      </section>
+        <button id="close-shop" class="text-button dialog-close" type="button">
+          Close popup
+        </button>
+        <section
+          id="demo-bag"
+          class="bag-section wrap"
+          aria-labelledby="bag-title"
+        >
+          <div>
+            <p class="eyebrow">A small working interaction</p>
+            <h2 id="bag-title">Your demo bag.</h2>
+          </div>
+          <div class="bag-details">
+            <p
+              id="bag-status"
+              class="bag-message"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              Your demo bag is empty. Choose a size to try it.
+            </p>
+            <ul id="bag-items" class="bag-items"></ul>
+            <p id="bag-total" class="price">Sample total: $0.00 USD</p>
+            <button
+              id="review-checkout"
+              class="button button-primary"
+              type="button"
+              disabled
+            >
+              Review simulated checkout
+            </button>
+            <button id="clear-bag" class="text-button" type="button" disabled>
+              Empty demo bag
+            </button>
+            <p class="field-help">
+              Your bag is saved for this browser. All prices and totals are
+              fictional USD amounts. No payment or shipment occurs.
+            </p>
+          </div>
+        </section>
 
-      <section
-        id="checkout"
-        class="bag-section wrap"
-        aria-labelledby="checkout-title"
-        hidden
-      >
-        <div>
-          <p class="eyebrow">Review / Simulation only</p>
-          <h2 id="checkout-title" tabindex="-1">A clear next step.</h2>
-        </div>
-        <div class="bag-details">
-          <p>
-            No payment, shipment, or real purchase results. No card, email, or
-            address is needed.
-          </p>
-          <ul id="checkout-items" class="bag-items"></ul>
-          <p id="checkout-total" class="price"></p>
-          <label class="quantity-field"
-            >Fictional customer (demo only)
-            <select id="demo-customer">
-              <option>Demo Diver</option>
-              <option>Demo Explorer</option>
-            </select>
-          </label>
-          <p class="field-help">
-            Use this fake identity; do not enter real personal information.
-            Delivery: classroom pickup (simulation only).
-          </p>
-          <p class="field-help">
-            Sample shipping: $0.00. Sample tax: $0.00. These are fictional
-            totals, not a shipping or tax offer.
-          </p>
-          <p id="checkout-status" role="status" aria-live="polite"></p>
-          <button id="place-order" class="button button-primary" type="button">
-            Place simulated order
-          </button>
-          <button id="back-to-bag" class="text-button" type="button">
-            Back to bag
-          </button>
-        </div>
-      </section>
-      <section
-        id="confirmation"
-        class="bag-section wrap"
-        aria-labelledby="confirmation-title"
-        hidden
-      >
-        <div>
-          <p class="eyebrow">Saved / Simulation only</p>
-          <h2 id="confirmation-title" tabindex="-1">Your simulated order.</h2>
-        </div>
-        <div class="bag-details">
-          <p>
-            Saved for this browser. No money was charged and nothing will be
-            shipped.
-          </p>
-          <p id="order-reference" class="order-reference"></p>
-          <p id="order-customer"></p>
-          <ul id="order-items" class="bag-items"></ul>
-          <p id="order-total" class="price"></p>
-          <button id="copy-order" class="text-button" type="button">
-            Copy reference and total
-          </button>
-          <p id="copy-status" role="status" aria-live="polite"></p>
-          <a href="#order-history">Find this in order history</a>
-          <a class="text-button" href="#product-form">Continue exploring</a>
-        </div>
-      </section>
-
+        <section
+          id="checkout"
+          class="bag-section wrap"
+          aria-labelledby="checkout-title"
+          hidden
+        >
+          <div>
+            <p class="eyebrow">Review / Simulation only</p>
+            <h2 id="checkout-title" tabindex="-1">A clear next step.</h2>
+          </div>
+          <div class="bag-details">
+            <p>
+              No payment, shipment, or real purchase results. No card, email, or
+              address is needed.
+            </p>
+            <ul id="checkout-items" class="bag-items"></ul>
+            <p id="checkout-total" class="price"></p>
+            <label class="quantity-field"
+              >Fictional customer (demo only)
+              <select id="demo-customer">
+                <option>Demo Diver</option>
+                <option>Demo Explorer</option>
+              </select>
+            </label>
+            <p class="field-help">
+              Use this fake identity; do not enter real personal information.
+              Delivery: classroom pickup (simulation only).
+            </p>
+            <p class="field-help">
+              Sample shipping: $0.00. Sample tax: $0.00. These are fictional
+              totals, not a shipping or tax offer.
+            </p>
+            <p id="checkout-status" role="status" aria-live="polite"></p>
+            <button
+              id="place-order"
+              class="button button-primary"
+              type="button"
+            >
+              Place simulated order
+            </button>
+            <button id="back-to-bag" class="text-button" type="button">
+              Back to bag
+            </button>
+          </div>
+        </section>
+        <section
+          id="confirmation"
+          class="bag-section wrap"
+          aria-labelledby="confirmation-title"
+          hidden
+        >
+          <div>
+            <p class="eyebrow">Saved / Simulation only</p>
+            <h2 id="confirmation-title" tabindex="-1">Your simulated order.</h2>
+          </div>
+          <div class="bag-details">
+            <p>
+              Saved for this browser. No money was charged and nothing will be
+              shipped.
+            </p>
+            <p id="order-reference" class="order-reference"></p>
+            <p id="order-customer"></p>
+            <ul id="order-items" class="bag-items"></ul>
+            <p id="order-total" class="price"></p>
+            <button id="copy-order" class="text-button" type="button">
+              Copy reference and total
+            </button>
+            <p id="copy-status" role="status" aria-live="polite"></p>
+            <a href="#order-history">Find this in order history</a>
+            <a class="text-button" href="#product-form">Continue exploring</a>
+          </div>
+        </section>
+      </dialog>
       <section
         id="order-history"
         class="bag-section wrap"
