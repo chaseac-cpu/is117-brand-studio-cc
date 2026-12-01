@@ -400,6 +400,37 @@ legend {
   font-size: 0.74rem;
 }
 
+.quantity-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+
+.fit-guide {
+  margin-block: 1rem;
+}
+
+.fit-guide summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.quantity-field input,
+.quantity-field select {
+  max-width: 100%;
+  padding: 0.65rem;
+  border: 1px solid var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.quantity-field input {
+  width: 6rem;
+}
+
 .size-options {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -471,9 +502,6 @@ legend {
   font-weight: 550;
   line-height: 1.4;
   text-decoration: none;
-  transition:
-    background 150ms ease,
-    color 150ms ease;
 }
 
 .button > span[aria-hidden] {
@@ -976,6 +1004,85 @@ legend {
   .product-section {
     gap: 8rem;
   }
+}
+
+.bag-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 0.75rem 1.5rem;
+}
+
+.bag-controls select {
+  padding: 0.5rem;
+  border: 1px solid var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.order-reference {
+  overflow-wrap: anywhere;
+}
+
+.build-switch {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.build-switch nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block: 0.5rem;
+}
+
+.build-switch [aria-current] {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+}
+
+.build-record {
+  max-width: 960px;
+  padding-block: 3rem;
+}
+
+.build-record h1 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+}
+
+.build-record section {
+  padding-block: 2rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.build-record h2 {
+  margin-bottom: 1rem;
+}
+
+.record-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.5rem;
+  margin-block: 1.5rem;
+}
+
+.record-grid article {
+  padding: 1.5rem;
+  border: 1px solid var(--color-line);
+}
+
+.build-record li {
+  margin-block: 0.75rem;
+}
+
+#history-items .text-button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
 }
 
 @media (width <= 1100px) {

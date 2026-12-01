@@ -2,7 +2,16 @@ import js from "@eslint/js";
 import globals from "globals";
 
 export default [
-  { ignores: ["node_modules/**", "playwright-report/**", "test-results/**"] },
+  {
+    ignores: [
+      "node_modules/**",
+      "playwright-report/**",
+      "test-results/**",
+      "is117-brand-studio-cc/**",
+      "campus-marketplace/**",
+      ".preview/**",
+    ],
+  },
   js.configs.recommended,
   {
     files: ["**/*.js", "**/*.mjs"],

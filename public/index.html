@@ -10,7 +10,7 @@
     <title>Deep White — Understated style</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
-    <script src="shop.js" defer></script>
+    <script src="shop.js" type="module"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -47,6 +47,16 @@
     </header>
 
     <main id="main">
+      <aside class="build-switch wrap" aria-label="Store version">
+        <p id="version-description">Version A / Direct shopping</p>
+        <nav aria-label="Compare versions">
+          <a id="version-a" href="index.html?version=a">Version A</a>
+          <a id="version-b" href="index.html?version=b">Version B</a>
+          <a href="build.html#build-ab">Build A/B record</a>
+          <a href="#order-history">Order history</a>
+        </nav>
+        <p id="storage-mode" class="field-help"></p>
+      </aside>
       <section class="product-section wrap" aria-labelledby="product-title">
         <div class="product-visual">
           <div class="visual-label">
@@ -88,7 +98,8 @@
             <fieldset aria-describedby="size-help size-error">
               <legend>Choose a size</legend>
               <p id="size-help" class="field-help">
-                Demo sizes: S, M, L, and XL.
+                Demo sizes: S, M, L, and XL. No verified size chart is
+                available; this prototype cannot recommend your actual size.
               </p>
               <div class="size-options">
                 <label class="size-option"
@@ -116,13 +127,38 @@
                 Choose a size before adding the shirt to your demo bag.
               </p>
             </fieldset>
+            <details class="fit-guide">
+              <summary>Fit guide</summary>
+              <p>
+                Compare the cut of a tee you already own when considering a
+                closer or roomier look. Actual garment measurements and fit are
+                unverified. Without a verified size chart, this prototype cannot
+                recommend your actual size.
+              </p>
+            </details>
+            <label class="quantity-field"
+              >Quantity (1–10 per size)
+              <input
+                id="product-quantity"
+                name="quantity"
+                type="number"
+                min="1"
+                max="10"
+                step="1"
+                value="1"
+                aria-describedby="quantity-error"
+              />
+            </label>
+            <p id="quantity-error" class="field-error" role="alert" hidden>
+              Enter a whole quantity from 1 to 10.
+            </p>
             <button class="button button-primary add-button" type="submit">
               Add to demo bag <span aria-hidden="true">↗</span>
             </button>
           </form>
           <p class="demo-disclaimer">
-            A classroom interaction, using fictional product data. No order,
-            payment, or personal information is collected.
+            A classroom simulation using fictional product data. No payment,
+            shipment, or personal information is collected.
           </p>
           <dl class="product-facts">
             <div>
@@ -164,12 +200,114 @@
             Your demo bag is empty. Choose a size to try it.
           </p>
           <ul id="bag-items" class="bag-items"></ul>
+          <p id="bag-total" class="price">Sample total: $0.00 USD</p>
+          <button
+            id="review-checkout"
+            class="button button-primary"
+            type="button"
+            disabled
+          >
+            Review simulated checkout
+          </button>
           <button id="clear-bag" class="text-button" type="button" disabled>
             Empty demo bag
           </button>
           <p class="field-help">
-            The bag resets when this page reloads. There is no checkout.
+            Your bag is saved for this browser. All prices and totals are
+            fictional USD amounts. No payment or shipment occurs.
           </p>
+        </div>
+      </section>
+
+      <section
+        id="checkout"
+        class="bag-section wrap"
+        aria-labelledby="checkout-title"
+        hidden
+      >
+        <div>
+          <p class="eyebrow">Review / Simulation only</p>
+          <h2 id="checkout-title" tabindex="-1">A clear next step.</h2>
+        </div>
+        <div class="bag-details">
+          <p>
+            No payment, shipment, or real purchase results. No card, email, or
+            address is needed.
+          </p>
+          <ul id="checkout-items" class="bag-items"></ul>
+          <p id="checkout-total" class="price"></p>
+          <label class="quantity-field"
+            >Fictional customer (demo only)
+            <select id="demo-customer">
+              <option>Demo Diver</option>
+              <option>Demo Explorer</option>
+            </select>
+          </label>
+          <p class="field-help">
+            Use this fake identity; do not enter real personal information.
+            Delivery: classroom pickup (simulation only).
+          </p>
+          <p class="field-help">
+            Sample shipping: $0.00. Sample tax: $0.00. These are fictional
+            totals, not a shipping or tax offer.
+          </p>
+          <p id="checkout-status" role="status" aria-live="polite"></p>
+          <button id="place-order" class="button button-primary" type="button">
+            Place simulated order
+          </button>
+          <button id="back-to-bag" class="text-button" type="button">
+            Back to bag
+          </button>
+        </div>
+      </section>
+      <section
+        id="confirmation"
+        class="bag-section wrap"
+        aria-labelledby="confirmation-title"
+        hidden
+      >
+        <div>
+          <p class="eyebrow">Saved / Simulation only</p>
+          <h2 id="confirmation-title" tabindex="-1">Your simulated order.</h2>
+        </div>
+        <div class="bag-details">
+          <p>
+            Saved for this browser. No money was charged and nothing will be
+            shipped.
+          </p>
+          <p id="order-reference" class="order-reference"></p>
+          <p id="order-customer"></p>
+          <ul id="order-items" class="bag-items"></ul>
+          <p id="order-total" class="price"></p>
+          <button id="copy-order" class="text-button" type="button">
+            Copy reference and total
+          </button>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <a href="#order-history">Find this in order history</a>
+          <a class="text-button" href="#product-form">Continue exploring</a>
+        </div>
+      </section>
+
+      <section
+        id="order-history"
+        class="bag-section wrap"
+        aria-labelledby="history-title"
+      >
+        <div>
+          <p class="eyebrow">Your browser / Demo orders</p>
+          <h2 id="history-title">Order history.</h2>
+        </div>
+        <div class="bag-details">
+          <p>
+            References and totals remain available after reloading in this
+            browser. Clearing cookies or site data can remove access. No real
+            orders or payments.
+          </p>
+          <button id="refresh-history" class="text-button" type="button">
+            Refresh order history
+          </button>
+          <p id="history-status" role="status" aria-live="polite"></p>
+          <ul id="history-items" class="bag-items"></ul>
         </div>
       </section>
 
@@ -215,6 +353,27 @@
           Styling suggestions, not tested fit, comfort, or performance claims.
           Waterproofing and collar recovery remain proposed features.
         </p>
+      </section>
+      <section
+        id="shop-help"
+        class="bag-section wrap"
+        aria-labelledby="help-title"
+      >
+        <h2 id="help-title">Delivery, returns, and contact</h2>
+        <dl class="bag-details">
+          <dt>Delivery</dt>
+          <dd>Demo only. No shipments are created.</dd>
+          <dt>Returns</dt>
+          <dd>There are no real purchases to return in this prototype.</dd>
+          <dt>Contact</dt>
+          <dd>
+            For prototype feedback, use the
+            <a
+              href="https://github.com/chaseac-cpu/is117-brand-studio-cc/issues"
+              >project issue tracker</a
+            >. Do not share personal or order details there.
+          </dd>
+        </dl>
       </section>
     </main>
 

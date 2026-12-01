@@ -3,6 +3,7 @@ import { readFile, realpath } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 import { createDevelopmentReload } from "./dev-reload.mjs";
+import { createShop } from "./shop-api.mjs";
 
 const publicDirectory = path.resolve(
   fileURLToPath(new URL("./public/", import.meta.url)),
@@ -21,13 +22,16 @@ const types = {
   ".json": "application/json; charset=utf-8",
 };
 
-// Local server only. GitHub Pages serves the unchanged public/ files.
+// Static pages plus session-linked SQLite APIs. Pages hosting cannot run the APIs.
 export function createApp({
   development = false,
   publicRoot = publicDirectory,
+  databasePath = ":memory:",
 } = {}) {
+  const shop = createShop(databasePath);
   const reload = development ? createDevelopmentReload(publicRoot) : undefined;
   const app = createServer(async (request, response) => {
+    if (await shop.handle(request, response)) return;
     if (!["GET", "HEAD"].includes(request.method)) {
       response.writeHead(405, { Allow: "GET, HEAD" });
       response.end("This demo serves files; it does not accept orders.");
@@ -79,6 +83,7 @@ export function createApp({
     }
   });
   app.on("close", () => reload?.close());
+  app.on("close", () => shop.close());
   return app;
 }
 
@@ -89,7 +94,11 @@ if (
   const port = Number(process.env.PORT ?? 5173);
   const host = process.env.HOST ?? "127.0.0.1";
   const development = process.argv.includes("--dev");
-  const app = createApp({ development });
+  const app = createApp({
+    development,
+    databasePath:
+      process.env.DATABASE_PATH ?? path.resolve("data/deep-white.sqlite"),
+  });
   app.on("error", (error) => {
     if (error.code === "EADDRINUSE") {
       console.error(

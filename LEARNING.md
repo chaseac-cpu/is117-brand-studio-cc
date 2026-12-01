@@ -1,5 +1,15 @@
 # Conversation evidence
 
+## Current record: SHOP-002 / Review 3 (summary reviewed)
+
+- **Feature/date:** SHOP-002 / Review 3, 2026-11-17 through 2026-12-01. Available context: this chat's comparison, selection, short reason, authorization and request to match the supplied Review 3 PDF; earlier BRAND-001 evidence below is preserved with its existing provenance.
+- **Learner contribution:** chose “A” from the AI's direct versus occasion-led proposals; when asked why it helps, replied “most optimal and simple”; then said “go.” This establishes a preference for simplicity and permission to build, not measured optimality or customer validation.
+- **AI help/work:** drafted both approaches, four stories and checks; implemented an editable saved bag, simulated checkout and durable session-linked confirmation with SQLite. For Review 3, added both shopping-flow versions, explicit Pages/browser storage, fictional customer choices, copyable references/totals and reloadable history, plus the linked Build A/B record. Read review issues #3–#5; corrected current documentation and added the honest lack-of-size-chart limitation. Preserved the existing identity and free styling tips. Implementation details, test interpretation and persuasion mechanism labels came from AI.
+- **Evidence/gaps:** [Build A/B](public/build.html#build-ab), [requirements](docs/review-3-checklist.md), [SPEC](SPEC.md), [issue #6](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/6), [database/API tests](tests/server.test.mjs), [same-purchase tests](tests/browser/build-ab.spec.js). December 1 `npm.cmd run check` exited 0: formatting/lint, 9 server tests and 21 Chromium cases passed. AI inspected A/B, Build record, guide, studio, checkout, confirmation and reloaded history at desktop/narrow widths. Automated checks and render review are AI evidence. Learner interpretation, classmate trial/hesitation, final post-trial launch choice/reason, and feedback triage/retry: Not yet evidenced. No reviewer request or instructor contact is claimed.
+- **Review status/next step:** learner reviewed the compact contribution/help/gaps summary on December 1 and replied “Accurate—keep the summary.” Approved for inclusion; this accuracy response does not establish missing understanding or classmate observations. Prepare the checked PR, then obtain the learner's keep/merge decision; no merge or deployment of this build is claimed.
+
+## Preserved BRAND-001 record
+
 AI-drafted task evidence, not a transcript or grade. This file may be public: review, correct or remove excerpts before commit/push. Use short actual quotes or labeled paraphrases and disclose help. Approval alone is not an explanation; leave missing evidence pending.
 
 - **Feature:** BRAND-001 — kept; [PR #2](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/2) verified merged into `origin/main` at `d07f5c5`.

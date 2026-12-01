@@ -2,11 +2,25 @@
 
 **Deep White — BRAND-001 kept:** the storefront and live style guide use the approved diver/DW logo, direction B's layered frame, and three occasion-based styling tips. Prepared checks passed, the learner reviewed the learning-record summary, and [BRAND-001 pull request #2](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/2) is merged into `main` (verified merge commit `d07f5c5`). See [SPEC.md](SPEC.md) and the reviewed [LEARNING.md](LEARNING.md). GitHub Pages has not been published; no live deployment is claimed.
 
+**Review 3 - Build A/B:** [Open the project-record section](public/build.html#build-ab) for both shopping-flow versions, repository/setup, checks, proposed launch choice and peer-review status. [Requirement checklist](docs/review-3-checklist.md). Local implementation is ready for final review; no deployment of this revision is claimed.
+
+**SHOP-002 — local implementation, review pending:** direct product → editable saved bag → simulated checkout → confirmation, backed by SQLite. See [the plan and acceptance checks](docs/checkout-plan.md) and [issue #6](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/6). No payment or shipment occurs. Keep/merge and deployment remain pending.
+
 **The same white T-shirt can carry very different meanings.** Develop a brand for it with an AI collaborator, then make those decisions visible in a professional website and a live style guide.
 
 This repository began with a neutral teaching storefront. It now contains Deep White's agreed identity and the exploration and review evidence linked above. The remaining sections preserve the course setup and workflow reference.
 
 **A short record, visible to you:** your AI coach updates [LEARNING.md](LEARNING.md) with brief task-related explanations, observations and help received. It is AI-drafted, not a full transcript, and may be public with your repository. Review it and correct or remove excerpts before they are committed or pushed. Your instructor uses it alongside the project with this [simple three-part rubric](docs/assessment.md); the AI does not assign your grade.
+
+## Run the current checkout feature
+
+Use the existing clone with Node 22.16+ on the 22 line, or 24+. If dependencies are already installed, run `npm run dev` from your original project terminal and open its printed address. Keep that terminal open; Ctrl+C stops it. Backend edits require restarting the server; saved `public/` changes refresh automatically.
+
+The server creates `data/deep-white.sqlite` outside `public/`. SQLite tables hold products, session-linked carts/items, and simulated orders/items. `DATABASE_PATH` can point to another writable persistent location. The database and its journal files are ignored by Git; keep the database on persistent disk when hosting. Deleting browser cookies disconnects that browser from its saved bag and confirmations; no account recovery is provided. The 30-day cookie lifetime is separate from database retention; no automatic record deletion is implemented.
+
+`npm run check` runs the prepared checks plus SQLite persistence, checkout validation, session isolation, duplicate-submit, and browser recovery cases. Tests use temporary databases or anonymous test sessions; no real customer data is involved.
+
+GitHub Pages uses the explicit browser-storage demo: `index.html?version=a&storage=browser` and `index.html?version=b&storage=browser`. The shared fake product is $28 USD. Both versions support quantities, simulated checkout with a preset fictional customer, and reloadable order history. Browser data stays in that browser and is separate from SQLite; clearing site data removes it. Storage failures do not claim success. GitHub Pages cannot execute the Node/SQLite APIs; run `npm run dev` for the working database-backed mode. There is no silent switch to browser storage when an API fails.
 
 ## Start here
 
@@ -31,9 +45,9 @@ This repository began with a neutral teaching storefront. It now contains Deep W
 
    Open the address printed by the server in your browser (normally `http://127.0.0.1:5173`). Leave this terminal running while you work. The agent can edit files and run checks in its separate project terminal.
 
-Save an HTML, CSS, JavaScript, or asset file under `public/` to refresh the local browser automatically; unsaved edits do not appear. A refresh resets the temporary demo bag. `npm start` is an alias for this same development mode. Press **Ctrl+C** in the terminal running the server to stop it. To switch to a plain preview, stop the server first, then use `npm run preview` and reopen its printed address. Refresh the browser yourself after saving. These commands serve your local files; publishing to GitHub Pages is a later step.
+Save an HTML, CSS, JavaScript, or asset file under `public/` to refresh the local browser automatically; unsaved edits do not appear. The bag now survives refreshes in the same browser through an anonymous session cookie and SQLite. `npm start` is an alias for this same development mode. Press **Ctrl+C** in the terminal running the server to stop it. To switch to a plain preview, stop the server first, then use `npm run preview` and reopen its printed address. Refresh the browser yourself after saving. These commands serve your local files; publishing to GitHub Pages is a later step.
 
-**First success checkpoint:** you can see the neutral white T-shirt page, choose a size, and add it to the demo bag. Tell the agent what you actually see. The bag is a demonstration; it does not take payments, persist between visits, or place orders.
+**First success checkpoint:** you can see the neutral white T-shirt page, choose a size, and add it to the demo bag. Tell the agent what you actually see. The bag and simulated orders persist in SQLite. Checkout is a demonstration: it never takes payments or requests personal details, and nothing is shipped.
 
 If a command fails, paste the real error into the same chat. If the port is in use, let the agent help you stop your earlier preview or use `PORT=5175 npm run dev`, then open its printed address. You can ask for a hint, an example, or a small recommendation at any time. You do not need to know the branding vocabulary first.
 

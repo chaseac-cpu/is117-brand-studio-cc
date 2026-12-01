@@ -7,17 +7,17 @@ This is the durable agreement between the learner and agent. Keep it concise and
 ## Current stage
 
 - Stage: BRAND-001 kept; first branded storefront and live style guide merged into `main`.
-- Current feature: `BRAND-001` — first branded storefront and live style guide.
+- Current feature: `SHOP-002` — direct simulated checkout and SQLite backend; local implementation under review. `BRAND-001` remains kept.
 - Status: Learner approved keeping and merging. [PR #2](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/2) verified merged in `origin/main`, commit `d07f5c5`, containing feature commit `cefb62a`. `npm.cmd run check` completed with exit code 0 outside the restricted environment: formatting, lint, 7 server tests, and 10 browser tests passed.
-- Next step: Submit the repository URL in Canvas. SPEC.md and reviewed LEARNING.md are included. Publishing is optional and is not completed; no follow-up feature is selected.
+- Next step: verify SHOP-002, review the new local learning-record excerpt, then review the feature before keeping/merging. No deployment is claimed.
 
 ## Product boundary
 
-The product is the same white T-shirt throughout the comparison. The baseline offers a size selector and temporary demo bag. No real orders, payment, accounts, or persistence. Keep product facts stable between directions; do not add unsupported claims about materials, manufacturing, sustainability, fit, delivery, scarcity, reviews, or sales.
+The product is the same white T-shirt throughout the comparison. The baseline offers a size selector and temporary demo bag. SHOP-002 extends that boundary with persistent demo bags and simulated orders in SQLite. No real orders, payment, shipments, or accounts. No personal details are requested. Keep product facts stable between directions; do not add unsupported claims about materials, manufacturing, sustainability, fit, delivery, scarcity, reviews, or sales.
 
 ## Audience hypotheses
 
-Primary audience: hobby divers who value understated style and quality, with intended wear before, during, and after diving. Secondary audience: people seeking versatility for everyday wear and casual dinners. Learner requested merging these markets and approved the compact audience summary. Learner prefers a plain white shirt without a printed design. Audience needs remain hypotheses, not customer research.
+Primary audience: hobby divers who value understated style and quality, with intended wear before/after diving on dry land. Secondary audience: people seeking versatility for everyday wear and casual dinners. Learner requested merging these markets and approved the compact audience summary. Learner prefers a plain white shirt without a printed design. Audience needs remain hypotheses, not customer research. This current wording reconciles the existing safety/claims boundary in response to review issue #4; it does not claim a new learner decision or verified underwater suitability.
 
 Waterproofing and a collar that returns to shape are proposed, untested features only; the learner approved this framing. Do not present these as established product facts or imply protective dive-gear performance. The prototype still uses the same white T-shirt.
 
@@ -25,7 +25,7 @@ The primary need guides the page. Give the secondary card one contrasting need t
 
 | Tiny card                             | Primary audience                                                               | Secondary audience                                                           |
 | ------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| Person in a concrete situation        | Hobby diver before, during, or after diving                                    | Person choosing a tee for everyday wear or a casual dinner                   |
+| Person in a concrete situation        | Hobby diver before/after diving on dry land                                    | Person choosing a tee for everyday wear or a casual dinner                   |
 | Goal or meaning they seek             | Confidence; a sharp, classy appearance                                         | Versatility across casual occasions                                          |
 | Concern before choosing               | Not chosen yet                                                                 | Not chosen yet                                                               |
 | What the page should help them decide | Whether the plain tee fits their refined, adventurous identity (AI hypothesis) | Whether one plain tee suits everyday wear and casual dinners (AI hypothesis) |
@@ -88,10 +88,33 @@ Keep when:
 
 Write a short result and link only evidence that exists. A passing browser check is evidence for its assertions, not customer research or proof of full accessibility.
 
-| Spec ID   | Files                                                                                                                                    | Issue / PR                                                                                                                              | Actual checks and observations                                                                                                                                              |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BRAND-001 | SPEC.md; LEARNING.md (local draft); [hero explorations](public/explorations/index.html); Windows-compatible lint quoting in package.json | [Issue #1](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/1) supplied by learner; branch `brand-001-storefront`; no PR yet | Learner reported selected size goes into demo bag. [Hero render checks](docs/explorations/README.md) passed at 1440px and 390px; full check result recorded in LEARNING.md. |
+| Spec ID   | Files                                                                                                                 | Issue / PR                                                                                                                                             | Actual checks and observations                                                                      |
+| --------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| BRAND-001 | [Storefront](public/index.html); [live guide](public/styleguide.html); [hero comparison](docs/explorations/README.md) | [Issue #1](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/1); [merged PR #2](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/2) | Kept in main at d07f5c5; earlier checks and learner reports retain their provenance in LEARNING.md. |
 
 ## Later
 
-No follow-up is selected. After keeping `BRAND-001`, choose one next cycle: perhaps a brand story, a supported fit guide, or richer demo-bag behavior. Agree its scope and add one new spec ID at that time.
+SHOP-002 is the selected next cycle. Additional features are not selected.
+
+## SHOP-002 — direct simulated checkout
+
+- Agreed scope: Approach A, product → editable bag → simulated checkout → confirmation, with a working SQLite backend. Approach A is approved; simplicity is the intended benefit, not measured optimality. No audience research or conversion improvement is claimed.
+- [Issue #6](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/6); branch `shop-002-simulated-checkout`; PR not opened.
+- [Two approaches, four user stories, features and observable checks](docs/checkout-plan.md). Preserve the existing audience, promise, layered frame, diver/DW logo, shared tokens and live guide, and optional styling section (reciprocity and liking as an AI mechanism hypothesis).
+- Files: [API and SQLite schema](shop-api.mjs), [server](server.mjs), [storefront](public/index.html), [browser behavior](public/shop.js), [API/database tests](tests/server.test.mjs), [checkout browser tests](tests/browser/checkout.spec.js).
+- Acceptance: saved editable bag, server-calculated sample totals, review with explicit simulation notice, one atomic order per reviewed revision, session-isolated durable confirmation, useful recoverable errors. No personal data collection or real payment.
+- Current validation (2026-11-17): final `npm.cmd run check` exited 0 outside the restricted environment: formatting/lint, 9 server tests and 13 Chromium cases passed (browser suite 6.6s). Includes real SQLite rollback after a forced write failure, restart persistence, duplicate-submit and lost-response recovery. Restricted run passed its cases but stalled in shutdown; that run was interrupted, then the unrestricted run completed. `git diff --check` passed.
+- AI render review: storefront, style guide and studio inspected at 1440px and 390px; images loaded, shared tokens matched, and no horizontal overflow was found. Checkout and confirmation inspected at both widths. Screenshots remain local under ignored `.preview/`; no human observations are inferred. One temporary screenshot script was removed after lint found its browser-context globals; final checks include no temporary script.
+- Human checkout observations, interpretation of a new check, new learning-record review, commit/PR and keep decision remain pending. Nothing is staged or published; the separate pre-existing nested checkout is untouched and excluded from this project's formatting/lint traversal.
+
+## Review 3 - Build A/B (December 1, 2026)
+
+- Direct project-record section: [Build A/B](public/build.html#build-ab). [Requirement mapping and pending human work](docs/review-3-checklist.md).
+- Implemented A (editable bag) and B (direct review) using the same HTML, CSS, JavaScript, product data, identity and optional styling guidance. These are shopping-flow versions, distinct from the earlier hero explorations.
+- Retained working SQLite checkout locally and added explicit browser storage for static GitHub Pages. Both have editable quantities, honest fit limitations, fictional customer choices, copyable reference/total, and order history after reload. No actual personal information or real purchase is requested.
+- Verification: December 1 npm.cmd run check exited 0, with formatting/lint, 9 server tests and 21 Chromium cases passing (13.6s). Four same-purchase tests cover both versions in both storage modes: M x 2, Demo Diver, $56.00; invalid input and reload/history recovery verified. Final rendered review completed at 1440px and 390px for both versions, the record, guide, studio, checkout, confirmation and reloaded history. Images loaded and no horizontal overflow was found.
+- Read open feedback #3, #4 and #5. Corrected current documentation for #4 and added the truthful size limitation relevant to #5. Historical research evidence for #3 is unavailable; no source observations or product measurements were invented. Learner triage/reasons and reviewer retry remain pending; issues are not closed.
+- Classmate trial, observed hesitation, final post-trial launch choice/reason and learner check explanation: Not yet evidenced. Provisional default remains A; no A/B performance advantage is claimed.
+- Pages configuration was read from GitHub and uses GitHub Actions at https://chaseac-cpu.github.io/is117-brand-studio-cc/. No deployment of this build is verified yet. Keep/merge decision remains pending.
+
+- Integration note: fetched newer merged PR #7 (main 48985d7) before push. Retained its direct-review B behavior, fit/help content and legacy browser receipts; extended them with editable persistent bags, copyable confirmations, shared-data modules and SQLite. [Earlier build record](docs/earlier-build-record.md) preserves its actual provenance; its earlier checks are not relabeled as new results.

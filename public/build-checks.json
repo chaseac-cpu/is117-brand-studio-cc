@@ -1,0 +1,54 @@
+{
+  "reviewDate": "2026-12-01",
+  "command": "npm.cmd run check",
+  "exitCode": 0,
+  "serverTests": 9,
+  "browserTests": 21,
+  "browserDurationSeconds": 13.6,
+  "proofs": [
+    {
+      "storage": "sqlite",
+      "version": "A",
+      "reference": "3668e11b-af63-47db-bfc6-1fd069ef854d",
+      "total": "Sample total: $56.00 USD",
+      "fakeCustomer": "Demo Diver",
+      "size": "M",
+      "quantity": 2,
+      "recoveredFromHistoryAfterReload": true,
+      "source": "AI-run Chromium check; not a learner or classmate observation"
+    },
+    {
+      "storage": "sqlite",
+      "version": "B",
+      "reference": "074bb488-de82-4cff-8e98-d8418e14840b",
+      "total": "Sample total: $56.00 USD",
+      "fakeCustomer": "Demo Diver",
+      "size": "M",
+      "quantity": 2,
+      "recoveredFromHistoryAfterReload": true,
+      "source": "AI-run Chromium check; not a learner or classmate observation"
+    },
+    {
+      "storage": "browser",
+      "version": "A",
+      "reference": "770b5969-1d1e-42bf-8ad9-0c0c14b881eb",
+      "total": "Sample total: $56.00 USD",
+      "fakeCustomer": "Demo Diver",
+      "size": "M",
+      "quantity": 2,
+      "recoveredFromHistoryAfterReload": true,
+      "source": "AI-run Chromium check; not a learner or classmate observation"
+    },
+    {
+      "storage": "browser",
+      "version": "B",
+      "reference": "e5c85fcf-8f97-43b9-b16e-1bbf055a1764",
+      "total": "Sample total: $56.00 USD",
+      "fakeCustomer": "Demo Diver",
+      "size": "M",
+      "quantity": 2,
+      "recoveredFromHistoryAfterReload": true,
+      "source": "AI-run Chromium check; not a learner or classmate observation"
+    }
+  ]
+}
