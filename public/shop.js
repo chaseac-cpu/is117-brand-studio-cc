@@ -87,7 +87,7 @@ import { sizes } from "./product-data.js";
   $("version-description").textContent =
     version === "A"
       ? "Version A / Direct shopping"
-      : "Version B / Direct review (replaces the bag with this size and quantity)";
+      : "Version B / Product showcase and direct review (replaces the bag with this size and quantity)";
   $("storage-mode").textContent = browserMode
     ? "Pages demo: bag and orders are saved only in this browser. No server receives your demo order."
     : "Local demo: bag and orders are saved in the SQLite backend for this browser session.";

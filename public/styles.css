@@ -1598,3 +1598,82 @@ legend {
     padding-block: 2.5rem;
   }
 }
+
+/* B uses the same identity and content in an image-led showcase composition. */
+html[data-version="B"] .product-section {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+  margin-block: 2rem;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  background: var(--color-ink);
+}
+
+html[data-version="B"] .product-visual {
+  grid-column: 1;
+  grid-row: 1;
+  width: auto;
+  margin: 0 12px 12px 0;
+  padding: 3.5rem 1.25rem 1.25rem;
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+}
+
+html[data-version="B"] .product-visual::before {
+  inset: 12px -12px -12px 12px;
+  border-color: var(--color-accent);
+}
+
+html[data-version="B"] .shirt-image {
+  max-height: 650px;
+  aspect-ratio: 4 / 5;
+}
+
+html[data-version="B"] .visual-label {
+  inset: 1rem 1.25rem auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 0.75rem;
+}
+
+html[data-version="B"] .image-caption {
+  margin-top: 1rem;
+  transform: none;
+}
+
+html[data-version="B"] .product-information {
+  grid-column: 2;
+  grid-row: 1;
+  padding: clamp(1.5rem, 2.5vw, 2.5rem);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+html[data-version="B"] .product-information h1 {
+  margin-top: 1rem;
+  font-size: clamp(2.2rem, 3.3vw, 3.5rem);
+}
+
+@media (width <= 900px) {
+  html[data-version="B"] .product-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    padding: 1rem;
+  }
+
+  html[data-version="B"] .product-information {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 1.25rem;
+  }
+
+  html[data-version="B"] .shirt-image {
+    max-height: 430px;
+  }
+
+  html[data-version="B"] .product-information h1 {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+  }
+}

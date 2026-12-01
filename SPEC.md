@@ -134,3 +134,21 @@ cover both versions at 1440px and 390px, unchanged background scroll, modal stat
 keyboard wrapping, Escape/close, returned focus and axe assertions. AI inspected
 all four popup screenshots. No new human browser observation or merge approval
 is inferred. This revision is included in merged PR #8 and the verified Pages deployment.
+
+### More visible A/B distinction (December 1, 2026)
+
+Version A retains the warm-paper, text-first editorial composition. Version B
+uses a dark-ink showcase, larger shirt display on the left and a light purchase
+card on the right. At widths up to 900px, B puts the shirt image before the copy;
+A keeps the copy and controls first. This makes the approved visual comparison
+noticeable before entering checkout. All B styling is scoped to its version
+attribute. The same promise, product facts, $28 sample price, identity tokens,
+styling tips, popup and order storage remain shared; the existing A/B checkout
+flow distinction is preserved. No improved usability or conversion is claimed.
+
+Validation: `npm.cmd run check` exited 0: formatting/lint, 9 server tests and
+25 Chromium cases (12.5s). Additional rendered checks at 1440px, 900px and 390px
+confirmed loaded images, no horizontal overflow and no axe findings on A/B.
+AI inspected the different compositions and checked the shared guide/studio
+layouts. Real classmate observations and the post-trial launch choice remain
+pending. This is a scoped update to the already-authorized published SHOP-002 slice.
