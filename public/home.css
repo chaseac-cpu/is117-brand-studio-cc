@@ -1,13 +1,20 @@
+.home-page {
+  background: var(--ocean-surface);
+}
+
 .home-page .eyebrow {
   font-size: 0.875rem;
 }
 
 .home-hero {
+  width: 100%;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: clamp(2rem, 5vw, 5rem);
   align-items: center;
   padding-block: 4rem 5rem;
+  padding-inline: clamp(1.25rem, 3.33vw, 3rem);
+  background: linear-gradient(var(--ocean-surface), var(--ocean-shallows));
 }
 
 .home-copy h1 {
@@ -63,9 +70,13 @@
 }
 
 .home-story {
-  background: var(--color-ink);
+  background: linear-gradient(
+    var(--ocean-shallows),
+    var(--ocean-blue) 8rem,
+    var(--ocean-mid)
+  );
   color: var(--color-paper);
-  padding-block: 4rem;
+  padding-block: 12rem 4rem;
 }
 
 .home-story-inner {
@@ -89,6 +100,64 @@
   gap: 2rem;
   border-top: 1px solid var(--color-line);
   padding-block: 4rem;
+}
+
+.home-page .occasion-section,
+.home-page .home-shop {
+  width: 100%;
+  margin: 0;
+  padding-inline: clamp(1.25rem, 3.33vw, 3rem);
+  border: 0;
+  color: var(--color-paper);
+}
+
+.home-page .occasion-section {
+  background: linear-gradient(var(--ocean-mid), var(--ocean-deep));
+}
+
+.home-page .home-shop {
+  background: linear-gradient(var(--ocean-deep), var(--ocean-floor));
+}
+
+.home-page .occasion-intro,
+.home-page .occasion-grid p,
+.home-page .guide-note,
+.home-page .home-shop .field-help {
+  color: #e0eff7;
+}
+
+.home-page .occasion-grid article {
+  border-color: #92b9cd;
+}
+
+.home-page .home-shop .button-primary {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.home-page .home-shop .button-primary:hover {
+  background: var(--ocean-shallows);
+}
+
+.home-page .home-shop :focus-visible {
+  outline-color: var(--color-paper);
+}
+
+.home-page .site-footer {
+  width: 100%;
+  margin: 0;
+  padding-inline: clamp(1.25rem, 3.33vw, 3rem);
+  border: 0;
+  background: var(--ocean-floor);
+  color: var(--color-paper);
+}
+
+.home-page .site-footer :focus-visible {
+  outline-color: var(--color-paper);
+}
+
+.home-page .site-footer a {
+  color: var(--color-paper);
 }
 
 .home-shop h2 {
