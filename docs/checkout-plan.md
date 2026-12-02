@@ -9,10 +9,11 @@ SQLite backend, and preserves earlier browser receipts. See the
 [requirement mapping](review-3-checklist.md).
 
 Approved scope: extend the existing Deep White page with a saved editable bag,
-simulated checkout, durable confirmation, and a working SQLite backend. This is a
-local implementation; deployment and keeping/merging are separate decisions.
+simulated checkout, durable confirmation, and a working SQLite backend. This scope
+is implemented and merged in [PR #8](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/8).
+Both static demo versions are published; run the README startup path for SQLite.
 
-## Two approaches
+## Original two approaches
 
 | Approach        | Essential experience                                                              | Audience benefit and tradeoff                                                                    |
 | --------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -21,6 +22,17 @@ local implementation; deployment and keeping/merging are separate decisions.
 
 The learner chose A and called it “most optimal and simple.” This is a stated
 preference for simplicity, not measured usability or conversion evidence.
+
+## Implemented comparison
+
+| Version                                                                                       | Current experience                                                                                      | Audience benefit and tradeoff                                                                                                  |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| [A](https://chaseac-cpu.github.io/is117-brand-studio-cc/index.html?version=a&storage=browser) | Light editorial layout; select size/quantity, edit the bag in a popup, then review.                     | Lets visitors collect and revise sizes; adds a bag step.                                                                       |
+| [B](https://chaseac-cpu.github.io/is117-brand-studio-cc/index.html?version=b&storage=browser) | Dark product showcase; image first on mobile; select size/quantity and open review directly in a popup. | Shortens the route for one selection; replaces the existing bag with that selection, as stated beside the version description. |
+
+Both use identical product facts, price, brand promise, styling tips, confirmation
+and history. Their visual and flow differences are implemented, not evidence that
+either performs better. The final launch choice remains pending the classmate trial.
 
 ## Identity and honest persuasion
 
@@ -73,7 +85,9 @@ database writes. Database files live outside the public directory and Git.
 Run through the [README startup path](../README.md). Public hosting needs Node and
 persistent disk; GitHub Pages cannot run this backend. The current slice does not
 include account recovery, payments, fulfillment, automatic data retention cleanup,
-or a production deployment. Clearing cookies removes browser access to saved data.
+or a production checkout deployment. The published Pages prototype uses browser
+storage, not a hosted SQLite service. Clearing cookies removes access to local
+server session data; clearing site storage removes the Pages demo history.
 
 ## Verification
 
