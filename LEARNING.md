@@ -1,5 +1,9 @@
 # Conversation evidence
 
+## HOME-003 — summary reviewed
+
+December 2, 2026: learner requested a homepage and approved the AI proposal for a brand introduction, white tee, three styling occasions and a “Shop the tee” link. AI supplied the layout, new introductory copy, implementation and automated checks. This is scope approval; no learner explanation or browser impression is claimed. Evidence: [issue #9](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/9), [homepage](public/index.html), [navigation tests](tests/browser/home.spec.js), [PR #10](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/10). Learner reviewed the shown contribution/help/gap summary and replied “Accurate—keep the summary.” Approved for inclusion; this accuracy response does not establish browser observations or merge approval.
+
 ## Current record: SHOP-002 / Review 3 (summary reviewed)
 
 - **Feature/date:** SHOP-002 / Review 3, 2026-11-17 through 2026-12-01. Available context: this chat's comparison, selection, short reason, authorization and request to match the supplied Review 3 PDF; earlier BRAND-001 evidence below is preserved with its existing provenance.
