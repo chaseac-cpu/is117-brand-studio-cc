@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 test("negative: choosing no size explains the problem and keeps the bag empty", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/shop.html");
   await page
     .getByRole("button", { name: "Add to demo bag", exact: true })
     .click();
@@ -16,7 +16,7 @@ test("negative: choosing no size explains the problem and keeps the bag empty", 
 test("positive: a shopper can choose sizes, add items, and empty the demo bag", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/shop.html");
   await page.locator('input[name="size"][value="M"]').check();
   await page
     .getByRole("button", { name: "Add to demo bag", exact: true })
@@ -40,7 +40,7 @@ test("positive: a shopper can choose sizes, add items, and empty the demo bag", 
 test("keyboard: the skip link reaches main and the size controls work without a mouse", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/shop.html");
   await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: /skip/i });
   await expect(skip).toBeFocused();
@@ -62,7 +62,7 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await expect(page.locator("#bag-count")).toHaveText("1");
 });
 
-for (const route of ["/", "/styleguide.html", "/studio.html"]) {
+for (const route of ["/", "/shop.html", "/styleguide.html", "/studio.html"]) {
   test(`page integrity and automated accessibility: ${route}`, async ({
     page,
   }) => {

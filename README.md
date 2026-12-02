@@ -1,5 +1,7 @@
 # IS117 Brand Studio
 
+**Homepage update prepared (HOME-003):** a brand introduction and three styling occasions lead to the existing shop. Pending review/merge; the published root remains unchanged until deployment. See [issue #9](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/9).
+
 **Try both live versions:**
 
 - [Version A — light editorial layout](https://chaseac-cpu.github.io/is117-brand-studio-cc/index.html?version=a&storage=browser)
