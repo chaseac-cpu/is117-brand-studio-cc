@@ -103,7 +103,7 @@ SHOP-002 is implemented. HOME-003 is the selected homepage improvement below.
 - New home layout uses shared brand tokens/assets with scoped `home.css`. Existing free tips and factual limitations remain visible. No new product capabilities or customer evidence are asserted.
 - Automated evidence: `tests/browser/home.spec.js` covers Home → Shop → Home → Shop with a retained bag, plus old B/browser links. Existing shopping tests now target the shop; page integrity/axe and narrow-layout checks include both Home and Shop.
 - Verification December 2: `npm.cmd run check` exited 0; formatting/lint, 9 server tests and 29 Chromium cases passed (14.7s). Rendered Home, Shop, guide and studio at 1440px and 390px: images loaded and no horizontal overflow. AI inspected the homepage at both widths and connected navigation in narrow renders. One broken homepage bag anchor was found by the link check and removed before the passing run.
-- Keep/merge and learner browser impression pending. Human classmate and launch-choice evidence remains pending separately.
+- Kept December 2 after explicit learner merge/publish approval. [PR #10](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/10) verified merged at `31ee6c0a8924695c296d902aaa432a3d4021425d`; [Pages run 46958320071](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/46958320071) succeeded. Live Chromium checks at 1440px and 390px passed: homepage, shop navigation, popup, retained bag through Home and old B/browser link. Scratch live verification initially acted before shop initialization; explicit readiness waits resolved its timeout. Learner browser impression, human classmate and launch-choice evidence remain pending separately.
 
 ## SHOP-002 — direct simulated checkout
 

@@ -1,6 +1,6 @@
 # IS117 Brand Studio
 
-**Homepage update prepared (HOME-003):** a brand introduction and three styling occasions lead to the existing shop. Pending review/merge; the published root remains unchanged until deployment. See [issue #9](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/9).
+**Homepage live (HOME-003):** [Open Deep White](https://chaseac-cpu.github.io/is117-brand-studio-cc/). The brand introduction and three styling occasions lead to the [shop](https://chaseac-cpu.github.io/is117-brand-studio-cc/shop.html). [PR #10](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/10) merged at `31ee6c0`; [Pages deployment](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/46958320071) succeeded December 2, 2026. Live desktop/phone checks passed for navigation, popup, retained bag and old B links.
 
 **Try both live versions:**
 
