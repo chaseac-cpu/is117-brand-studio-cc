@@ -5,7 +5,7 @@ test("saved bag, quantity editing, review and durable simulated confirmation", a
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/shop.html");
   await page.getByRole("radio", { name: "M", exact: true }).check();
   await page
     .getByRole("button", { name: "Add to demo bag", exact: true })
@@ -60,7 +60,7 @@ test("saved bag, quantity editing, review and durable simulated confirmation", a
 test("failed checkout keeps the bag and allows a safe retry", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/shop.html");
   await page.getByRole("radio", { name: "S", exact: true }).check();
   await page
     .getByRole("button", { name: "Add to demo bag", exact: true })
@@ -86,7 +86,7 @@ test("failed checkout keeps the bag and allows a safe retry", async ({
 test("a lost successful response can be retried after reload without duplicating the order", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/shop.html");
   await page.getByRole("radio", { name: "L", exact: true }).check();
   await page
     .getByRole("button", { name: "Add to demo bag", exact: true })

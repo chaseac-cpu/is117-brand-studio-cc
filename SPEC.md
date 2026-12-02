@@ -94,7 +94,16 @@ Write a short result and link only evidence that exists. A passing browser check
 
 ## Later
 
-SHOP-002 is the selected next cycle. Additional features are not selected.
+SHOP-002 is implemented. HOME-003 is the selected homepage improvement below.
+
+## HOME-003 — brand homepage
+
+- Scope approved December 2, 2026: a separate introduction using the existing promise, white tee and three styling occasions, with “Shop the tee” leading to the shop. [Issue #9](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/9); branch `home-003-brand-homepage`.
+- Root `index.html` introduces the brand; `shop.html` retains the shared A/B product flow. `home.js` redirects previously shared version/storage/order query links while preserving query and fragment. The backend and saved data formats remain the same.
+- New home layout uses shared brand tokens/assets with scoped `home.css`. Existing free tips and factual limitations remain visible. No new product capabilities or customer evidence are asserted.
+- Automated evidence: `tests/browser/home.spec.js` covers Home → Shop → Home → Shop with a retained bag, plus old B/browser links. Existing shopping tests now target the shop; page integrity/axe and narrow-layout checks include both Home and Shop.
+- Verification December 2: `npm.cmd run check` exited 0; formatting/lint, 9 server tests and 29 Chromium cases passed (14.7s). Rendered Home, Shop, guide and studio at 1440px and 390px: images loaded and no horizontal overflow. AI inspected the homepage at both widths and connected navigation in narrow renders. One broken homepage bag anchor was found by the link check and removed before the passing run.
+- Keep/merge and learner browser impression pending. Human classmate and launch-choice evidence remains pending separately.
 
 ## SHOP-002 — direct simulated checkout
 
