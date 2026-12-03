@@ -107,6 +107,7 @@ SHOP-002 is implemented. HOME-003 is the selected homepage improvement below.
 
 ## THEME-005 — ocean theme across the website
 
+- Published December 3: [PR #14](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/14) verified merged at `e7d291a75fd05491f62224f0f00df240458782e9`; [Pages run 47156861934](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/47156861934) succeeded. Live Chromium checks verified the theme stylesheet, gradient background, navy footer and no horizontal overflow on Shop A/B, guide, studio and Build at 1440px and 390px. Reviewed learning summary is included; no human browser impression is inferred.
 - December 3 request: apply the ocean effect as the website theme. [Issue #13](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/13); branch `theme-005-ocean-site`.
 - Current shared colors supersede the earlier warm-paper palette: surface blue #e6f7ff, deep ink #102e46, shallow blue #b2deec, soft blue #d3eaf4, muted #35546b. Retain the logo, type, promise, content and product facts. Live style-guide swatches read the same tokens.
 - `public/ocean.css` applies the light-to-deep background and navy footer to Shop A/B, guide, studio and Build record. Light content panels maintain readable forms and longer text against deeper backgrounds. Homepage retains its full-width transition. Historical exploration compositions are not rebuilt.
