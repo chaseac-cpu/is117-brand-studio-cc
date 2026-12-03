@@ -1,5 +1,9 @@
 # Conversation evidence
 
+## THEME-005 — summary reviewed
+
+December 3: learner asked to make the ocean effect the website theme. AI extended the shared palette and gradient to the shop, guide, studio and Build record, with light content panels for readability. No learner browser impression or audience response is claimed. [Issue #13](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/13), [PR #14](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/14). Learner reviewed the shown request/help/gap summary and replied “Accurate—keep the summary.” Approved for inclusion; this accuracy review does not establish a browser impression.
+
 ## HOME-004 — summary reviewed
 
 December 2: learner requested a homepage transition from lighter blue to deeper blue during scrolling to simulate diving into the ocean. AI implemented joined CSS gradients, shared ocean palette tokens and readable text/focus treatments. This records the requested visual effect; no learner browser observation or measured audience response is claimed. [Issue #11](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/11), [PR #12](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/12). Learner reviewed the shown request/help/gap summary and replied “Accurate—keep the summary.” Approved for inclusion; this review does not establish a browser impression.
