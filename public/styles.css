@@ -1,11 +1,11 @@
 /* Deep White shared brand tokens: storefront, guide, and studio. */
 :root {
-  --color-paper: #f5f3ed;
-  --color-ink: #122e35;
-  --color-muted: #475e60;
-  --color-line: #9ba6a3;
-  --color-accent: #dce5e1;
-  --color-soft: #dce5e1;
+  --color-paper: #e6f7ff;
+  --color-ink: #102e46;
+  --color-muted: #35546b;
+  --color-line: #7899ae;
+  --color-accent: #b2deec;
+  --color-soft: #d3eaf4;
   --color-white: #fff;
   --color-danger: #992e28;
   --ocean-surface: #e6f7ff;

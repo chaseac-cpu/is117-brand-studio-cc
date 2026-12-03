@@ -1,0 +1,40 @@
+/* Shared ocean setting; light content surfaces preserve contrast at depth. */
+body {
+  background: linear-gradient(
+    var(--ocean-surface),
+    var(--ocean-shallows) 22%,
+    var(--ocean-blue) 52%,
+    var(--ocean-deep) 82%,
+    var(--ocean-floor)
+  );
+}
+
+main > section {
+  background: var(--color-paper);
+  padding: clamp(1.25rem, 3vw, 3rem);
+  margin-block: 2rem;
+  border: 1px solid var(--color-line);
+}
+
+.build-switch {
+  padding: 1.25rem;
+  background: var(--color-paper);
+}
+
+.site-footer {
+  width: 100%;
+  margin: 0;
+  padding-inline: clamp(1.25rem, 3.33vw, 3rem);
+  background: var(--ocean-floor);
+  color: var(--color-paper);
+  border-color: var(--ocean-blue);
+}
+
+.site-footer a,
+.site-footer .footer-separator {
+  color: var(--color-paper);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--color-paper);
+}

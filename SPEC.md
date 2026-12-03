@@ -105,6 +105,13 @@ SHOP-002 is implemented. HOME-003 is the selected homepage improvement below.
 - Verification December 2: `npm.cmd run check` exited 0; formatting/lint, 9 server tests and 29 Chromium cases passed (14.7s). Rendered Home, Shop, guide and studio at 1440px and 390px: images loaded and no horizontal overflow. AI inspected the homepage at both widths and connected navigation in narrow renders. One broken homepage bag anchor was found by the link check and removed before the passing run.
 - Kept December 2 after explicit learner merge/publish approval. [PR #10](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/10) verified merged at `31ee6c0a8924695c296d902aaa432a3d4021425d`; [Pages run 46958320071](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/46958320071) succeeded. Live Chromium checks at 1440px and 390px passed: homepage, shop navigation, popup, retained bag through Home and old B/browser link. Scratch live verification initially acted before shop initialization; explicit readiness waits resolved its timeout. Learner browser impression, human classmate and launch-choice evidence remain pending separately.
 
+## THEME-005 — ocean theme across the website
+
+- December 3 request: apply the ocean effect as the website theme. [Issue #13](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/13); branch `theme-005-ocean-site`.
+- Current shared colors supersede the earlier warm-paper palette: surface blue #e6f7ff, deep ink #102e46, shallow blue #b2deec, soft blue #d3eaf4, muted #35546b. Retain the logo, type, promise, content and product facts. Live style-guide swatches read the same tokens.
+- `public/ocean.css` applies the light-to-deep background and navy footer to Shop A/B, guide, studio and Build record. Light content panels maintain readable forms and longer text against deeper backgrounds. Homepage retains its full-width transition. Historical exploration compositions are not rebuilt.
+- Verification: `npm.cmd run check` exited 0 December 3: formatting/lint, 9 server tests and 29 Chromium cases passed (15.3s). Separate Chromium renders of Home, both shop versions, guide, studio and Build at 1440px and 390px passed loaded-image, overflow and axe assertions. AI inspected Shop A desktop, Shop B mobile and the live guide mobile. No learner browser observation is claimed.
+
 ## HOME-004 — ocean depth homepage
 
 - Requested December 2: light blue at the top progressing into deep blue as visitors scroll, to evoke diving into the ocean. [Issue #11](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/11); branch `home-004-ocean-depth`.
