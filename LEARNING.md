@@ -1,5 +1,9 @@
 # Conversation evidence
 
+## HOME-004 — summary reviewed
+
+December 2: learner requested a homepage transition from lighter blue to deeper blue during scrolling to simulate diving into the ocean. AI implemented joined CSS gradients, shared ocean palette tokens and readable text/focus treatments. This records the requested visual effect; no learner browser observation or measured audience response is claimed. [Issue #11](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/11), [PR #12](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/12). Learner reviewed the shown request/help/gap summary and replied “Accurate—keep the summary.” Approved for inclusion; this review does not establish a browser impression.
+
 ## HOME-003 — summary reviewed
 
 December 2, 2026: learner requested a homepage and approved the AI proposal for a brand introduction, white tee, three styling occasions and a “Shop the tee” link. AI supplied the layout, new introductory copy, implementation and automated checks. This is scope approval; no learner explanation or browser impression is claimed. Evidence: [issue #9](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/9), [homepage](public/index.html), [navigation tests](tests/browser/home.spec.js), [PR #10](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/10). Learner reviewed the shown contribution/help/gap summary and replied “Accurate—keep the summary.” Approved for inclusion; this accuracy response does not establish browser observations or merge approval.

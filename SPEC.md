@@ -105,6 +105,13 @@ SHOP-002 is implemented. HOME-003 is the selected homepage improvement below.
 - Verification December 2: `npm.cmd run check` exited 0; formatting/lint, 9 server tests and 29 Chromium cases passed (14.7s). Rendered Home, Shop, guide and studio at 1440px and 390px: images loaded and no horizontal overflow. AI inspected the homepage at both widths and connected navigation in narrow renders. One broken homepage bag anchor was found by the link check and removed before the passing run.
 - Kept December 2 after explicit learner merge/publish approval. [PR #10](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/10) verified merged at `31ee6c0a8924695c296d902aaa432a3d4021425d`; [Pages run 46958320071](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/46958320071) succeeded. Live Chromium checks at 1440px and 390px passed: homepage, shop navigation, popup, retained bag through Home and old B/browser link. Scratch live verification initially acted before shop initialization; explicit readiness waits resolved its timeout. Learner browser impression, human classmate and launch-choice evidence remain pending separately.
 
+## HOME-004 — ocean depth homepage
+
+- Requested December 2: light blue at the top progressing into deep blue as visitors scroll, to evoke diving into the ocean. [Issue #11](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/11); branch `home-004-ocean-depth`.
+- CSS gradients join the surface, story, styling, shop prompt and footer without scroll scripts or animated movement. Shared `--ocean-*` tokens are displayed in the live style guide. Existing brand promise, imagery, content and shopping flows are retained.
+- Deep sections use light text, a light shop action and visible keyboard focus. The automated contrast check found a dark footer link; source styles were corrected before final verification. No learner browser observation is claimed.
+- Verification: `npm.cmd run check` exited 0 December 2: formatting/lint, 9 server tests and 29 Chromium cases passed (15.7s). Home, Shop, guide and studio rendered with loaded images and no horizontal overflow at 1440px and 390px. AI inspected the ocean homepage at both widths. Prior homepage publication authorization carries forward to this requested visual revision; unreviewed learning excerpts stay unstaged.
+
 ## SHOP-002 — direct simulated checkout
 
 - Agreed scope: Approach A, product → editable bag → simulated checkout → confirmation, with a working SQLite backend. Approach A is approved; simplicity is the intended benefit, not measured optimality. No audience research or conversion improvement is claimed.

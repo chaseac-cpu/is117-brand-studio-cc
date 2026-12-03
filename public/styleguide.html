@@ -229,6 +229,30 @@
             Give each color a role. Check contrast for the actual text,
             backgrounds, focus indicators, and button states you use.
           </p>
+          <h3>Homepage / Ocean depth</h3>
+          <div
+            class="color-swatch"
+            style="
+              --swatch-color: linear-gradient(
+                90deg,
+                var(--ocean-surface),
+                var(--ocean-shallows),
+                var(--ocean-blue),
+                var(--ocean-mid),
+                var(--ocean-deep),
+                var(--ocean-floor)
+              );
+            "
+            role="img"
+            aria-label="Homepage palette progressing from pale surface blue to deep navy"
+          ></div>
+          <p>
+            The homepage moves from pale surface blue through deeper ocean tones
+            as the visitor scrolls. These shared ocean tokens appear in the live
+            gradient above. Dark text leads at the surface; light text keeps the
+            deeper sections readable. The effect follows normal scrolling and
+            uses no animated movement.
+          </p>
         </div>
       </section>
 
