@@ -1,5 +1,7 @@
 # IS117 Brand Studio
 
+**Integrated homepage ocean scene (THEME-007):** [See the fish and bubble trails throughout the homepage](https://chaseac-cpu.github.io/is117-brand-studio-cc/). Homepage side borders are replaced by broad scenes in the product frame and section transitions. [PR #18](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/18) merged at `5b591e6`; [deployment](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/47230920183) succeeded December 3. Live scene checks passed at 1440px and 390px.
+
 **Bubbles and fish live (THEME-006):** [Explore the ocean theme](https://chaseac-cpu.github.io/is117-brand-studio-cc/). Shared decorative artwork appears across the main pages. [PR #16](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/16) merged at `db4876b`; [deployment](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/47221317115) succeeded December 3. Live decoration and responsive checks passed at 1440px and 390px.
 
 **Ocean theme across the website (THEME-005):** [Open Deep White](https://chaseac-cpu.github.io/is117-brand-studio-cc/). Home, both shop versions, style guide, studio and Build record share the blue palette. [PR #14](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/14) merged at `e7d291a`; [Pages deployment](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/47156861934) succeeded December 3. Live shared-theme checks passed on five connected pages at desktop and phone widths.
