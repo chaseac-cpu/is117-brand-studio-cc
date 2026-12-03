@@ -107,6 +107,7 @@ SHOP-002 is implemented. HOME-003 is the selected homepage improvement below.
 
 ## THEME-006 — bubbles and fish
 
+- Published December 3: [PR #16](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/16) merged at `db4876ba343a332a554bb0d6460808dbf93142dd`; [Pages run 47221317115](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/47221317115) succeeded. Live Chromium checks verified the decoration stylesheet, loaded SVG, non-interactive pseudo-elements and no overflow across Home, Shop A/B, guide, studio and Build at 1440px and 390px. Reviewed learning summary is included.
 - December 3 request: more bubbles and little fish to make the ocean theme feel more believable. [Issue #15](https://github.com/chaseac-cpu/is117-brand-studio-cc/issues/15); branch `theme-006-ocean-life`.
 - Original decorative `public/assets/ocean-life.svg` and shared `public/ocean-life.css` add varied bubble rings and small fish in page gutters, plus a larger homepage fish in the clear transition band. All five main HTML pages load the shared decoration. CSS backgrounds add no reading-order items or focus targets, use `pointer-events: none`, and introduce no animated movement.
 - `npm.cmd run check` exited 0: formatting/lint, 9 server tests and 29 Chromium cases passed (23.8s). Home, Shop A/B, guide, studio and Build rendered at 1440px and 390px with loaded images, no horizontal overflow and no axe violations. AI inspected homepage desktop/phone screenshots. No human browser observation is claimed.
