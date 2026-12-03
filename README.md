@@ -1,5 +1,7 @@
 # IS117 Brand Studio
 
+**Ocean homepage live (HOME-004):** [Scroll from light surface blue into deep navy](https://chaseac-cpu.github.io/is117-brand-studio-cc/). [PR #12](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/12) merged at `7c714a4`; [Pages deployment](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/47114209674) succeeded. Live gradient and responsive checks passed at 1440px and 390px on December 3, 2026.
+
 **Homepage live (HOME-003):** [Open Deep White](https://chaseac-cpu.github.io/is117-brand-studio-cc/). The brand introduction and three styling occasions lead to the [shop](https://chaseac-cpu.github.io/is117-brand-studio-cc/shop.html). [PR #10](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/10) merged at `31ee6c0`; [Pages deployment](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/46958320071) succeeded December 2, 2026. Live desktop/phone checks passed for navigation, popup, retained bag and old B links.
 
 **Try both live versions:**

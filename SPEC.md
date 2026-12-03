@@ -111,6 +111,7 @@ SHOP-002 is implemented. HOME-003 is the selected homepage improvement below.
 - CSS gradients join the surface, story, styling, shop prompt and footer without scroll scripts or animated movement. Shared `--ocean-*` tokens are displayed in the live style guide. Existing brand promise, imagery, content and shopping flows are retained.
 - Deep sections use light text, a light shop action and visible keyboard focus. The automated contrast check found a dark footer link; source styles were corrected before final verification. No learner browser observation is claimed.
 - Verification: `npm.cmd run check` exited 0 December 2: formatting/lint, 9 server tests and 29 Chromium cases passed (15.7s). Home, Shop, guide and studio rendered with loaded images and no horizontal overflow at 1440px and 390px. AI inspected the ocean homepage at both widths. Prior homepage publication authorization carries forward to this requested visual revision; unreviewed learning excerpts stay unstaged.
+- Published December 3: [PR #12](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/12) merged at `7c714a469ec4c1b54636251ddb1e444d516a2213`; [Pages run 47114209674](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/47114209674) succeeded. Live Chromium verified surface gradient colors, navy footer and no horizontal overflow at 1440px and 390px. Learning-summary accuracy was explicitly approved and the reviewed excerpt is included. Human impression remains pending.
 
 ## SHOP-002 — direct simulated checkout
 
