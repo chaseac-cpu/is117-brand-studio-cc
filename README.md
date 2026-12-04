@@ -1,5 +1,7 @@
 # IS117 Brand Studio
 
+**Generated ocean artwork live (THEME-008):** [See the detailed fish and transparent bubbles](https://chaseac-cpu.github.io/is117-brand-studio-cc/). [Artwork and exact generation prompt](docs/ocean-artwork.md). [PR #20](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/20) merged at `44cb477`; [deployment](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/47233598656) succeeded December 3. Live image decoding, transparency and responsive checks passed at 1440px and 390px.
+
 **Integrated homepage ocean scene (THEME-007):** [See the fish and bubble trails throughout the homepage](https://chaseac-cpu.github.io/is117-brand-studio-cc/). Homepage side borders are replaced by broad scenes in the product frame and section transitions. [PR #18](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/18) merged at `5b591e6`; [deployment](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/47230920183) succeeded December 3. Live scene checks passed at 1440px and 390px.
 
 **Bubbles and fish live (THEME-006):** [Explore the ocean theme](https://chaseac-cpu.github.io/is117-brand-studio-cc/). Shared decorative artwork appears across the main pages. [PR #16](https://github.com/chaseac-cpu/is117-brand-studio-cc/pull/16) merged at `db4876b`; [deployment](https://github.com/chaseac-cpu/is117-brand-studio-cc/actions/runs/47221317115) succeeded December 3. Live decoration and responsive checks passed at 1440px and 390px.
