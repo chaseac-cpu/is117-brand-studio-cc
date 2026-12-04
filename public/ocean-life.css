@@ -64,7 +64,7 @@ body::after {
 .home-page .home-story::before,
 .home-page .occasion-grid::before,
 .home-page .home-shop::before {
-  background: url("assets/ocean-scene.svg") center / cover no-repeat;
+  background: url("assets/ocean-generated-v1.png") center / contain no-repeat;
   content: "";
   pointer-events: none;
 }
@@ -111,6 +111,6 @@ body::after {
   .home-page .home-story::before,
   .home-page .occasion-grid::before,
   .home-page .home-shop::before {
-    background-size: 700px auto;
+    background-size: auto 100%;
   }
 }
