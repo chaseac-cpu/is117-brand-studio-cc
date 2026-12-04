@@ -1,5 +1,16 @@
 # Generated ocean artwork
 
+## Current bubble-only asset
+
+- [air-bubble-v1.png](../public/assets/air-bubble-v1.png) was created December 3 with the built-in image-generation tool. The original output was copied unchanged into the repository.
+- One generated bubble is reused independently at varied positions, sizes and opacities. The decorative layer begins below the first screen and fades into the deeper transition. No fish or grouped fish artwork is used by the current decoration stylesheet. Historical assets below remain as provenance.
+
+### Final bubble generation prompt
+
+Asset: one isolated realistic air bubble for an underwater website, not a complete scene or composition. Single round air bubble, centered with generous transparent margin. Delicate thin translucent glass-like perimeter with realistic underwater refraction, subtle icy blue rim, two tiny soft specular highlights on upper left, mostly transparent interior so underlying website colors show through. Understated photorealism, crisp high quality, natural slightly imperfect round shape. Truly transparent alpha background AND translucent/transparent bubble interior. No fish, no schools, no trail, no grouped bubbles, no ocean background, no opaque water rectangle, no scenery, no text, no glow cloud, no drop shadow. Designed to be reused as scattered individual bubbles at 10 to 50 pixels wide on pale blue to deep navy website gradients.
+
+## Earlier fish-and-bubble artwork (replaced)
+
 - Asset: [ocean-generated-v1.png](../public/assets/ocean-generated-v1.png), 1,721,011 bytes.
 - Created December 3, 2026 with the built-in image-generation tool, not the CLI/API fallback.
 - Original generated PNG copied into the repository with transparency preserved; original output retained. No image compositing or background removal was performed afterward.
