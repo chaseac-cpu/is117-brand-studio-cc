@@ -46,7 +46,12 @@ for (const width of [390, 1440]) {
         "naturalWidth",
         route === "/" ? 1536 : 1122,
       );
+      await expect(lead.locator("..")).toHaveClass("photo-card");
+      await expect(lead.locator("..")).not.toHaveCSS("box-shadow", "none");
       const dinner = page.locator("#styling img.occasion-photo");
+      await expect(dinner.locator("..")).toHaveClass(
+        "photo-card photo-card-occasion",
+      );
       await dinner.scrollIntoViewIfNeeded();
       await expect(dinner).toHaveJSProperty("naturalWidth", 1122);
       expect(
