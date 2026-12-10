@@ -192,3 +192,12 @@
     flex-direction: column;
   }
 }
+
+.home-image:has(img[src="assets/campaign-coast.webp"]) {
+  padding: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.home-image img[src="assets/campaign-coast.webp"] {
+  display: block;
+  height: auto;
+}

@@ -1683,3 +1683,17 @@ html[data-version="B"] .product-information h1 {
     font-size: clamp(2rem, 8vw, 3.5rem);
   }
 }
+
+.shirt-image.campaign-fit {
+  aspect-ratio: 1122 / 1402;
+}
+
+.occasion-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 38%;
+  margin-block: 1rem;
+}
