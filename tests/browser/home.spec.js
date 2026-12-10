@@ -31,3 +31,29 @@ test("previously shared links retain their version and storage mode", async ({
   await expect(page.locator("html")).toHaveAttribute("data-version", "B");
   await expect(page.locator("#storage-mode")).toContainText("Pages demo");
 });
+
+for (const width of [390, 1440]) {
+  test(`campaign imagery loads on the homepage and both shop versions at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ["/", "/shop.html?version=a", "/shop.html?version=b"]) {
+      await page.goto(route);
+      const lead = page.locator(
+        route === "/" ? ".home-image img" : "img.campaign-fit",
+      );
+      await expect(lead).toHaveJSProperty(
+        "naturalWidth",
+        route === "/" ? 1536 : 1122,
+      );
+      const dinner = page.locator("#styling img.occasion-photo");
+      await dinner.scrollIntoViewIfNeeded();
+      await expect(dinner).toHaveJSProperty("naturalWidth", 1122);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth,
+        ),
+      ).toBe(true);
+    }
+  });
+}
