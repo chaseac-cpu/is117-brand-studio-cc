@@ -31,7 +31,7 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
     const nextConnection = connected(page);
     const loaded = page.waitForEvent("load");
     const file = path.join(publicRoot, filename);
-    await writeFile(file, transform(await readFile(file, "utf8")));
+    await writeFile(file, await transform(await readFile(file, "utf8")));
     await loaded;
     await nextConnection;
   };
@@ -75,12 +75,13 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
       "saved-js",
     );
 
-    await save("assets/white-shirt.svg", (svg) =>
-      svg.replace("<svg ", '<svg width="123" height="123" '),
+    await save("assets/campaign-studio.webp", () =>
+      readFile(path.join(publicRoot, "assets/campaign-coast.webp")),
     );
-    await expect(
-      page.locator('img[src="assets/white-shirt.svg"]'),
-    ).toHaveJSProperty("naturalWidth", 123);
+    await expect(page.locator("img.campaign-fit")).toHaveJSProperty(
+      "naturalWidth",
+      1536,
+    );
 
     await expect(plain).toHaveTitle(originalTitle);
     await expect(plain.locator('script[src="/__dev/reload.js"]')).toHaveCount(
